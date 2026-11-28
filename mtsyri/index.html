@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мцыри — М. Ю. Лермонтов. Многостраничная HTML-книга</title>
+<meta name="description" content="Поэма М. Ю. Лермонтова «Мцыри» (1839): полный текст в 26 главах, закладки, три темы оформления и краткое содержание разделов.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('mtsyri:theme'));if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='night';document.documentElement.setAttribute('data-theme',t||'paper')}catch(e){}</script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="index.html">Мцыри</a>
+  <nav aria-label="Основная навигация">
+    <a href="index.html" aria-current="page">Оглавление</a>
+    <a href="mtsyri-1.html">Читать с начала</a>
+    <a href="geroi.html">Герои и места</a>
+    <a href="o-poeme.html">О поэме</a>
+  </nav>
+  <div class="tools" role="group" aria-label="Оформление">
+    <button type="button" data-theme-btn="paper" aria-pressed="false">Бумага</button>
+    <button type="button" data-theme-btn="sepia" aria-pressed="false">Сепия</button>
+    <button type="button" data-theme-btn="night" aria-pressed="false">Ночь</button>
+    <span class="sep"></span>
+    <button type="button" data-size="-" aria-label="Уменьшить шрифт">А−</button>
+    <button type="button" data-size="+" aria-label="Увеличить шрифт">А+</button>
+  </div>
+</header>
+<section class="hero">
+<div>
+<p class="author">Михаил Юрьевич Лермонтов</p>
+<h1>Мцыри</h1>
+<p class="sub">Поэма, 1839</p>
+<p class="lead">Полный текст поэмы: 26 глав на пяти страницах. Лента чтения, закладки на каждую главу, краткое содержание разделов, герои и места, три темы оформления. Работает автономно в любом браузере.</p>
+<blockquote><p>«Я знал одной лишь думы власть,<br>Одну – но пламенную страсть.»</p><footer>Глава 3</footer></blockquote>
+<div class="cta"><a class="btn main" href="mtsyri-1.html">Начать чтение</a><a class="btn" href="#toc">Перейти к оглавлению</a><a class="btn" href="geroi.html">Герои и места</a></div>
+</div>
+<figure class="mount">
+<svg viewBox="0 0 320 380" role="img" aria-label="Горные хребты Кавказа под луной, внизу река">
+  <circle cx="232" cy="80" r="34" fill="var(--acc)" opacity=".9"/>
+  <path d="M0 250 L50 170 L78 205 L120 120 L168 210 L205 160 L250 230 L290 175 L320 215 V380 H0Z" fill="var(--sky)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 120 L104 148 L116 142 L124 156 L134 140 L146 152Z M50 170 L40 186 L50 182 L58 192Z M290 175 L278 192 L290 188 L300 198Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M0 290 L60 250 L110 285 L170 245 L230 290 L280 262 L320 285 V380 H0Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M138 380 C150 345 120 330 150 308 C176 290 160 276 176 262" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M148 380 C160 345 130 330 160 308 C186 290 170 276 186 262" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</figure>
+</section>
+<div class="wrap">
+<div class="resume" id="resume" hidden><strong>Продолжить чтение:</strong> <a id="resume-link" href="#"></a></div>
+<h2 class="sec">Ваши закладки</h2>
+<p id="bm-empty">Пока пусто. На странице чтения нажмите ☆ рядом с номером главы, и она появится здесь.</p>
+<ul id="bm-list"></ul>
+<section class="toc" id="toc">
+<h2 class="sec">Оглавление</h2>
+<h3>Поэма</h3>
+<ul>
+<li><a href="mtsyri-1.html"><span class="tt">Монастырь и исповедь</span><span class="m">Главы 1–5</span></a></li>
+<li><a href="mtsyri-2.html"><span class="tt">Три дня на воле</span><span class="m">Главы 6–11</span></a></li>
+<li><a href="mtsyri-3.html"><span class="tt">Грузинка, лес и барс</span><span class="m">Главы 12–16</span></a></li>
+<li><a href="mtsyri-4.html"><span class="tt">Бой, возвращение, цветок</span><span class="m">Главы 17–22</span></a></li>
+<li><a href="mtsyri-5.html"><span class="tt">Бред и последняя просьба</span><span class="m">Главы 23–26</span></a></li>
+</ul>
+<h3>Дополнительно</h3>
+<ul>
+<li><a href="geroi.html"><span class="tt">Герои и места</span><span class="m">Кто есть кто и где всё происходит</span></a></li>
+<li><a href="o-poeme.html"><span class="tt">О поэме</span><span class="m">История создания и композиция</span></a></li>
+</ul>
+</section>
+</div>
+<footer class="site">Михаил Юрьевич Лермонтов · «Мцыри» (1839) </footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
