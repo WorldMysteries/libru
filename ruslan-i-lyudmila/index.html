@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руслан и Людмила — А. С. Пушкин. Многостраничная HTML-книга</title>
+<meta name="description" content="Поэма А. С. Пушкина «Руслан и Людмила» (1820): полный текст, закладки, три темы оформления, современная и дореформенная орфография.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('ruslan:theme'));if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='night';document.documentElement.setAttribute('data-theme',t||'paper')}catch(e){}</script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="index.html">Руслан и Людмила</a>
+  <nav aria-label="Основная навигация">
+    <a href="index.html" aria-current="page">Оглавление</a>
+    <a href="prolog.html">Читать с начала</a>
+    <a href="geroi.html">Герои и места</a>
+  </nav>
+  <div class="tools" role="group" aria-label="Оформление">
+    <button type="button" data-theme-btn="paper" aria-pressed="false">Бумага</button>
+    <button type="button" data-theme-btn="sepia" aria-pressed="false">Сепия</button>
+    <button type="button" data-theme-btn="night" aria-pressed="false">Ночь</button>
+    <span class="sep"></span>
+    <button type="button" data-ortho="new" aria-pressed="true" title="Современная орфография">Совр.</button>
+    <button type="button" data-ortho="old" aria-pressed="false" title="Дореформенная орфография издания">Ять</button>
+    <span class="sep"></span>
+    <button type="button" data-size="-" aria-label="Уменьшить шрифт">А−</button>
+    <button type="button" data-size="+" aria-label="Увеличить шрифт">А+</button>
+  </div>
+</header>
+<section class="hero">
+<div>
+<p class="author">Александр Сергеевич Пушкин</p>
+<h1>Руслан и Людмила</h1>
+<p class="sub">Поэма в шести песнях с прологом и эпилогом</p>
+<p class="lead">Полный текст поэмы на 8 страницах: посвящение, пролог, шесть песен и эпилог, с авторскими примечаниями о вариантах издания 1820 года. Лента чтения, закладки, краткое содержание песен и три темы оформления. Текст набран в современной орфографии, а кнопка «Ять» возвращает написание издания.</p>
+<blockquote><p>«Дела давно минувших дней,<br>Преданья старины глубокой.»</p><footer>Песнь первая</footer></blockquote>
+<div class="cta"><a class="btn main" href="prolog.html">Начать чтение</a><a class="btn" href="#toc">Перейти к оглавлению</a><a class="btn" href="geroi.html">Герои и места</a></div>
+</div>
+<figure class="cover"><img src="images/cover.jpg" width="620" height="828" alt="Иллюстрация: всадник-витязь перед гигантской головой в шлеме, лежащей среди костей и оружия, над ними звёздное небо"><figcaption>Иллюстрация И. Я. Билибина к изданию «Просвещение», 1908</figcaption></figure>
+</section>
+<div class="wrap">
+<div class="resume" id="resume" hidden><strong>Продолжить чтение:</strong> <a id="resume-link" href="#"></a></div>
+<h2 class="sec">Ваши закладки</h2>
+<p id="bm-empty">Пока пусто. На странице чтения нажмите ☆ рядом с фрагментом, и он появится здесь.</p>
+<ul id="bm-list"></ul>
+<section class="toc" id="toc">
+<h2 class="sec">Оглавление (8 разделов)</h2>
+<h3>Вступление</h3>
+<ul>
+<li><a href="prolog.html"><span class="tt">Посвящение и Пролог</span><span class="m">Вступление</span></a></li>
+</ul>
+<h3>Шесть песен</h3>
+<ul>
+<li><a href="pesn-1.html"><span class="tt">Песнь первая. Пир, похищение и старец-финн</span><span class="m">Песнь первая</span></a></li>
+<li><a href="pesn-2.html"><span class="tt">Песнь вторая. Рогдай, Фарлаф и сад Черномора</span><span class="m">Песнь вторая</span></a></li>
+<li><a href="pesn-3.html"><span class="tt">Песнь третья. Шапка-невидимка и поле костей</span><span class="m">Песнь третья</span></a></li>
+<li><a href="pesn-4.html"><span class="tt">Песнь четвёртая. Ратмир, Людмила и призрак</span><span class="m">Песнь четвёртая</span></a></li>
+<li><a href="pesn-5.html"><span class="tt">Песнь пятая. Борода Черномора и вещий сон</span><span class="m">Песнь пятая</span></a></li>
+<li><a href="pesn-6.html"><span class="tt">Песнь шестая. Живая вода, осада Киева и пробуждение</span><span class="m">Песнь шестая</span></a></li>
+</ul>
+<h3>Эпилог</h3>
+<ul>
+<li><a href="epilog.html"><span class="tt">Эпилог</span><span class="m">Эпилог</span></a></li>
+</ul>
+</section>
+</div>
+<footer class="site">Александр Сергеевич Пушкин · «Руслан и Людмила» (1820) · Текст по изданию: «Просвещение», СПб., [190?], с вступительной статьёй П. О. Морозова; OCR Дмитрия Савельева, 2007</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
