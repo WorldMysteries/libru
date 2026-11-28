@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демон — М. Ю. Лермонтов. Многостраничная HTML-книга</title>
+<meta name="description" content="Поэма М. Ю. Лермонтова «Демон. Восточная повесть»: полный текст в двух частях, закладки, три темы оформления и краткое содержание разделов.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('demon:theme'));if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='night';document.documentElement.setAttribute('data-theme',t||'paper')}catch(e){}</script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="index.html">Демон</a>
+  <nav aria-label="Основная навигация">
+    <a href="index.html" aria-current="page">Оглавление</a>
+    <a href="demon-1.html">Читать с начала</a>
+    <a href="geroi.html">Герои и места</a>
+    <a href="o-poeme.html">О поэме</a>
+  </nav>
+  <div class="tools" role="group" aria-label="Оформление">
+    <button type="button" data-theme-btn="paper" aria-pressed="false">Бумага</button>
+    <button type="button" data-theme-btn="sepia" aria-pressed="false">Сепия</button>
+    <button type="button" data-theme-btn="night" aria-pressed="false">Ночь</button>
+    <span class="sep"></span>
+    <button type="button" data-size="-" aria-label="Уменьшить шрифт">А−</button>
+    <button type="button" data-size="+" aria-label="Увеличить шрифт">А+</button>
+  </div>
+</header>
+<section class="hero">
+<div>
+<p class="author">Михаил Юрьевич Лермонтов</p>
+<h1>Демон</h1>
+<p class="sub">Восточная повесть</p>
+<p class="lead">Полный текст поэмы: две части по 16 строф на восьми страницах. Лента чтения, закладки на каждую строфу, краткое содержание разделов, примечания Лермонтова, герои и места, три темы оформления. Работает автономно в любом браузере.</p>
+<blockquote><p>«Печальный Демон, дух изгнанья,<br>Летал над грешною землей.»</p><footer>Часть I, строфа I</footer></blockquote>
+<div class="cta"><a class="btn main" href="demon-1.html">Начать чтение</a><a class="btn" href="#toc">Перейти к оглавлению</a><a class="btn" href="geroi.html">Герои и места</a></div>
+</div>
+<figure class="mount">
+<svg viewBox="0 0 320 380" role="img" aria-label="Силуэт крылатого Демона над горами в звёздном небе">
+  <circle cx="70" cy="70" r="26" fill="var(--acc)" opacity=".9"/>
+  <g fill="var(--ink)"><circle cx="250" cy="48" r="2.5"/><circle cx="288" cy="96" r="2"/><circle cx="196" cy="30" r="2"/><circle cx="130" cy="110" r="2"/><circle cx="40" cy="160" r="2"/><circle cx="270" cy="160" r="2.5"/></g>
+  <path d="M0 300 L60 240 L95 270 L150 190 L205 270 L240 235 L290 285 L320 260 V380 H0Z" fill="var(--sky)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M150 190 L132 222 L146 214 L156 230 L168 212 L182 226Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M0 330 L70 292 L130 322 L200 288 L260 322 L320 300 V380 H0Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="var(--ink)">
+    <path d="M160 120 C140 100 105 98 80 112 C108 112 124 124 134 142 C124 134 112 134 104 140 C124 142 140 150 152 164 Z"/>
+    <path d="M160 120 C180 100 215 98 240 112 C212 112 196 124 186 142 C196 134 208 134 216 140 C196 142 180 150 168 164 Z"/>
+    <ellipse cx="160" cy="140" rx="9" ry="28"/>
+    <circle cx="160" cy="106" r="9"/>
+  </g>
+</svg>
+</figure>
+</section>
+<div class="wrap">
+<div class="resume" id="resume" hidden><strong>Продолжить чтение:</strong> <a id="resume-link" href="#"></a></div>
+<h2 class="sec">Ваши закладки</h2>
+<p id="bm-empty">Пока пусто. На странице чтения нажмите ☆ рядом с номером строфы, и она появится здесь.</p>
+<ul id="bm-list"></ul>
+<section class="toc" id="toc">
+<h2 class="sec">Оглавление</h2>
+<h3>Часть I</h3>
+<ul>
+<li><a href="demon-1.html"><span class="tt">Демон над Кавказом</span><span class="m">строфы I–IV</span></a></li>
+<li><a href="demon-2.html"><span class="tt">Дом Гудала. Пляска Тамары</span><span class="m">строфы V–IX</span></a></li>
+<li><a href="demon-3.html"><span class="tt">Жених, дорога, часовня</span><span class="m">строфы X–XIII</span></a></li>
+<li><a href="demon-4.html"><span class="tt">Горе, голос и просьба</span><span class="m">строфы XIV–XVI</span></a></li>
+</ul>
+<h3>Часть II</h3>
+<ul>
+<li><a href="demon-5.html"><span class="tt">Монастырь</span><span class="m">строфы I–VI</span></a></li>
+<li><a href="demon-6.html"><span class="tt">Демон входит в келью</span><span class="m">строфы VII–IX</span></a></li>
+<li><a href="demon-7.html"><span class="tt">Диалог и поцелуй</span><span class="m">строфы X–XI</span></a></li>
+<li><a href="demon-8.html"><span class="tt">Смерть Тамары и ангел</span><span class="m">строфы XII–XVI</span></a></li>
+</ul>
+<h3>Дополнительно</h3>
+<ul>
+<li><a href="geroi.html"><span class="tt">Герои и места</span><span class="m">Кто есть кто и где всё происходит</span></a></li>
+<li><a href="o-poeme.html"><span class="tt">О поэме</span><span class="m">История текста</span></a></li>
+</ul>
+</section>
+</div>
+<footer class="site">Михаил Юрьевич Лермонтов · «Демон. Восточная повесть» · Текст: электронная библиотека <a href="https://untoldarchive.com/ru/">UntoldArchive.com</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
