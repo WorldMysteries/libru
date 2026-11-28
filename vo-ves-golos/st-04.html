@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Часть 4 из 6 — Во весь голос · Читать онлайн</title>
+<meta name="description" content="Владимир Маяковский. Часть 4 из 6">
+<style>
+:root{
+  --red:#c8232c; --ink:#17130f; --bg:#f1ebdf; --panel:#fbf7ee; --line:#d8cfbd;
+  --muted:#7a6f5d; --accent:#17130f;
+}
+html[data-theme="sepia"]{
+  --red:#9d2a1f; --ink:#332614; --bg:#efe1c2; --panel:#f6ebd3; --line:#d9c8a4;
+  --muted:#8a7452; --accent:#332614;
+}
+html[data-theme="night"]{
+  --red:#e04248; --ink:#e6dcc6; --bg:#14110d; --panel:#1e1913; --line:#3a3226;
+  --muted:#9d917c; --accent:#e6dcc6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.6;
+  transition:background .3s,color .3s;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+a{color:var(--red)}
+/* ---------- шапка ---------- */
+#ribbon{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:99;transition:width .1s}
+.site-head{position:sticky;top:0;z-index:50;background:var(--accent);color:var(--bg)}
+html[data-theme="night"] .site-head{background:#0c0a07;color:#e6dcc6}
+.site-head .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{
+  font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;
+  font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:#fff;
+  text-decoration:none;background:var(--red);padding:6px 12px;
+}
+.site-head nav{display:flex;gap:16px;flex-wrap:wrap}
+.site-head nav a{color:inherit;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;letter-spacing:.03em;opacity:.85}
+.site-head nav a:hover{opacity:1;text-decoration:underline}
+.themes{margin-left:auto;display:flex;gap:6px}
+.theme-btn{
+  font-family:Arial,sans-serif;font-size:12px;letter-spacing:.04em;cursor:pointer;
+  border:1px solid currentColor;background:transparent;color:inherit;opacity:.6;padding:4px 10px;
+}
+.theme-btn.on{opacity:1;background:var(--red);color:#fff;border-color:var(--red)}
+/* ---------- титуульная часть ---------- */
+.hero{padding:46px 0 30px;border-bottom:6px solid var(--accent)}
+.hero .wrap{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+.cover{box-shadow:8px 8px 0 var(--red);max-width:100%;height:auto}
+.hero-kicker{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:13px;color:var(--red);margin:0 0 10px}
+h1.book-title{
+  font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;margin:0 0 14px;
+}
+.author{font-size:20px;margin:0 0 6px}
+.byline{color:var(--muted);font-size:15px;margin:0 0 18px}
+.ed-note{font-size:15px;color:var(--muted);border-left:4px solid var(--red);padding-left:14px;margin:0 0 22px}
+.stats{display:flex;gap:0;border:2px solid var(--accent);margin:0 0 24px;flex-wrap:wrap}
+.stats div{padding:10px 18px;border-right:2px solid var(--accent);font-family:Arial,sans-serif;font-size:14px}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:'Arial Black',Arial,sans-serif;font-size:24px;color:var(--red)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;
+  font-size:15px;font-weight:bold;letter-spacing:.04em;border:2px solid var(--accent);
+}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--accent);color:var(--bg)}
+.epigraph{margin:34px 0 0;max-width:640px}
+.epigraph p{margin:0;font-style:italic;font-size:18px}
+.epigraph .from{color:var(--muted);font-size:14px;font-style:normal;margin-top:6px}
+.src-note{font-size:13px;color:var(--muted);margin-top:14px}
+/* ---------- продолжить чтение / закладки ---------- */
+.panel{background:var(--panel);border:2px solid var(--line);padding:20px 22px;margin:26px 0}
+.panel h2{margin:0 0 12px;font-family:Arial,sans-serif;text-transform:uppercase;font-size:15px;letter-spacing:.1em}
+.bm-list{list-style:none;margin:0;padding:0}
+.bm-list li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.bm-list li:last-child{border-bottom:0}
+.bm-list a{text-decoration:none}
+.bm-list a:hover{text-decoration:underline}
+.bm-pct{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);white-space:nowrap}
+.bm-del{margin-left:auto;background:none;border:none;color:var(--red);font-size:16px;cursor:pointer;padding:0 4px}
+.empty-note{color:var(--muted);font-size:14px;margin:0}
+/* ---------- оглавление ---------- */
+.toc-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:40px 0 18px}
+.toc-head h2{margin:0;font-family:'Arial Black',Arial,sans-serif;text-transform:uppercase;font-size:clamp(1.4rem,3.5vw,2rem)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  font-family:Arial,sans-serif;font-size:13px;padding:7px 14px;cursor:pointer;
+  border:2px solid var(--accent);background:transparent;color:var(--ink);
+}
+.tab.on{background:var(--accent);color:var(--bg)}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:10px}
+.toc-card{
+  display:block;background:var(--panel);border:2px solid var(--line);padding:14px 16px;
+  text-decoration:none;color:var(--ink);position:relative;transition:transform .12s;
+}
+.toc-card:hover{transform:translate(-2px,-2px);border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.toc-card .tc-kind{font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+.toc-card h3{margin:4px 0 6px;font-size:17px;line-height:1.3}
+.toc-card .tc-first{font-size:13.5px;color:var(--muted);font-style:italic;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.toc-card .tc-meta{font-family:Arial,sans-serif;font-size:12px;color:var(--muted)}
+.toc-card.hidden{display:none}
+/* ---------- страницы чтения ---------- */
+.reader-page{padding:34px 0 60px}
+.reader-head{border-bottom:4px solid var(--accent);padding-bottom:14px;margin-bottom:10px}
+.crumb{font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin:0 0 8px}
+.reader-head h1{font-family:'Arial Black',Arial,sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2.2rem);margin:0}
+.reader-head .rng{color:var(--muted);font-size:14px;margin:8px 0 0}
+details.local-toc{margin:18px 0 8px;background:var(--panel);border:2px solid var(--line);padding:12px 18px}
+details.local-toc summary{cursor:pointer;font-family:Arial,sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+details.local-toc nav{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:12px;font-size:14px}
+details.local-toc nav a{text-decoration:none;color:var(--ink)}
+details.local-toc nav a:hover{color:var(--red)}
+/* стихи */
+.poem{max-width:620px;margin:44px 0}
+.poem h3{font-family:'Arial Black',Arial,sans-serif;font-size:clamp(1.3rem,3.4vw,1.8rem);text-transform:uppercase;margin:0 0 4px;line-height:1.15}
+.poem h4{font-family:Arial,sans-serif;font-size:1.05rem;margin:26px 0 4px;color:var(--red)}
+.poem .subtitle{font-style:italic;color:var(--muted);margin:2px 0 14px;font-size:15px}
+.poem .epigraph{margin:6px 0 18px;font-size:15px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.poem .epigraph p{margin:0}
+.poem p{margin:0;line-height:1.5}
+.poem p[data-ind]{text-indent:var(--ind,0)}
+@media (max-width:640px){
+  .poem p[data-ind]{text-indent:min(var(--ind,0),11ch)}
+}
+.poem .empty-line{height:1.1em}
+.poem blockquote.cite{margin:16px 0 0;text-align:right}
+.poem .text-author{color:var(--red);font-family:Arial,sans-serif;font-size:14px;letter-spacing:.06em}
+.note-ref{text-decoration:none;font-size:.8em}
+.note-ref sup{color:var(--red)}
+/* навигация внизу */
+.pager{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:50px;border-top:4px solid var(--accent);padding-top:18px;flex-wrap:wrap}
+.pager a{
+  font-family:Arial,sans-serif;font-size:14px;text-decoration:none;color:var(--ink);
+  border:2px solid var(--accent);padding:10px 16px;max-width:44%;
+}
+.pager a:hover{background:var(--accent);color:var(--bg)}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a .dir{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+/* кнопка закладки */
+#bm-add{
+  position:fixed;right:22px;bottom:22px;z-index:60;cursor:pointer;
+  font-family:Arial,sans-serif;font-size:14px;font-weight:bold;
+  background:var(--red);color:#fff;border:none;padding:12px 18px;box-shadow:5px 5px 0 rgba(0,0,0,.25);
+}
+#bm-add:hover{filter:brightness(1.15)}
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:70;
+  background:var(--accent);color:var(--bg);font-family:Arial,sans-serif;font-size:14px;
+  padding:10px 20px;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.toast.show{opacity:1}
+/* ---------- хроника ---------- */
+.chron-tools{margin:20px 0;display:flex;gap:12px;flex-wrap:wrap}
+.chron-tools input{
+  flex:1;min-width:220px;padding:11px 14px;font-size:15px;font-family:Georgia,serif;
+  border:2px solid var(--accent);background:var(--panel);color:var(--ink);
+}
+.chron-tools input:focus{outline:2px solid var(--red)}
+.chron-count{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);align-self:center}
+.chron-group h2{
+  font-family:'Arial Black',Arial,sans-serif;text-transform:uppercase;
+  font-size:clamp(1.3rem,3vw,1.8rem);border-bottom:4px solid var(--red);padding-bottom:8px;margin:34px 0 16px;
+}
+.chron-list{list-style:none;margin:0;padding:0;columns:1}
+.chron-item{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.chron-item .ci-title{font-weight:bold;font-size:16px;text-decoration:none;color:var(--ink)}
+.chron-item .ci-title:hover{color:var(--red)}
+.chron-item .ci-year{font-family:Arial,sans-serif;font-size:12px;color:#fff;background:var(--red);padding:1px 7px;margin-left:8px;vertical-align:2px}
+.chron-item .ci-first{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:3px}
+.chron-item.hidden{display:none}
+/* ---------- примечания ---------- */
+.note-block{background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--red);padding:14px 20px;margin:14px 0;max-width:640px}
+.note-block h3{margin:0 0 6px;font-family:Arial,sans-serif;font-size:14px;color:var(--red)}
+.note-block p{margin:0}
+/* ---------- подвал ---------- */
+.site-foot{background:var(--accent);color:var(--bg);margin-top:50px}
+.site-foot .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:22px 20px;font-family:Arial,sans-serif;font-size:13px}
+.site-foot a{color:inherit;opacity:.8}
+.site-foot a:hover{opacity:1}
+.site-foot .credit{margin-left:auto;opacity:.6}
+/* ---------- адаптив ---------- */
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .cover{width:200px}
+  .themes{margin-left:0;width:100%}
+  .pager a{max-width:100%}
+  .poem{margin:34px 0}
+}
+</style>
+</head>
+<body class="reader">
+<div id="ribbon"></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Во весь голос</a>
+    <nav>
+      <a href="index.html">Титул и оглавление</a>
+      <a href="st-01.html">Читать с начала</a>
+      <a href="hronika.html">Хроника и поиск</a>
+      <a href="notes.html">Примечания</a>
+    </nav>
+    <div class="themes" role="group" aria-label="Тема оформления">
+      <button class="theme-btn" data-t="paper">Бумага</button>
+      <button class="theme-btn" data-t="sepia">Сепия</button>
+      <button class="theme-btn" data-t="night">Ночь</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="wrap reader-page">
+  <div class="reader-head">
+    <p class="crumb">Стихотворения · 1912–1930</p>
+    <h1>Часть 4 из 6</h1>
+    <p class="rng">От «Чудеса!» до «Сплетник» · 22 стихотворения</p>
+  </div>
+  <details class="local-toc"><summary>На этой странице (22)</summary><nav><a href="#sec_82">Чудеса!</a> <a href="#sec_83">Письмо к любимой Молчанова, брошенной им,</a> <a href="#sec_84">«Массам непонятно»</a> <a href="#sec_85">Размышления о Молчанове Иване и о поэзии</a> <a href="#sec_86">Солдаты Дзержинского</a> <a href="#sec_87">Екатеринбург – Свердловск</a> <a href="#sec_88">Две культуры</a> <a href="#sec_89">Служака</a> <a href="#sec_90">Критика самокритики</a> <a href="#sec_91">«Общее» и «мое»</a> <a href="#sec_92">Казань</a> <a href="#sec_93">Трус</a> <a href="#sec_94">Помпадур</a> <a href="#sec_95">Стих не про дрянь, а про дрянцо Дрянцо хлещите рифм концом</a> <a href="#sec_96">Крым</a> <a href="#sec_97">Евпатория</a> <a href="#sec_98">Земля наша обильна</a> <a href="#sec_99">Халтурщик</a> <a href="#sec_100">Секрет молодости</a> <a href="#sec_101">Столп</a> <a href="#sec_102">Подлиза</a> <a href="#sec_103">Сплетник</a></nav></details>
+  <article>
+<section class="poem" id="sec_82">
+<h3 class="p-title">Чудеса!</h3>
+
+<p>Как днище бочки,</p>
+<p data-ind style="--ind:33.2ch">правильным диском</p>
+<p>стояла</p>
+<p data-ind style="--ind:12.3ch">луна</p>
+<p data-ind style="--ind:20.9ch">над дворцом Ливадийским.</p>
+<p>Взошла над землей</p>
+<p data-ind style="--ind:35.1ch">и пошла заливать ее,</p>
+<p>и льется на море,</p>
+<p data-ind style="--ind:30.4ch">на мир,</p>
+<p data-ind style="--ind:43.7ch">на Ливадию.</p>
+<p>В царевых дворцах —</p>
+<p data-ind style="--ind:38.9ch">мужики-санаторники.</p>
+<p>Луна, как дура,</p>
+<p data-ind style="--ind:27.5ch">почти в исступлении,</p>
+<p>глядят</p>
+<p data-ind style="--ind:11.4ch">глаза</p>
+<p data-ind style="--ind:20.9ch">блинорожия плоского</p>
+<p>в афишу на стенах дворца:</p>
+<p data-ind style="--ind:48.4ch">«Во вторник</p>
+<p>выступление</p>
+<p>товарища Маяковского».</p>
+<div class="empty-line"></div>
+<p>Сам самодержец,</p>
+<p data-ind style="--ind:31.3ch">здесь же,</p>
+<p data-ind style="--ind:47.5ch">рядом,</p>
+<p>гонял по залам</p>
+<p data-ind style="--ind:27.5ch">и по биллиардам.</p>
+<p>И вот,</p>
+<p data-ind style="--ind:10.4ch">где Романов</p>
+<p data-ind style="--ind:33.2ch">дулся с маркёрами,</p>
+<p>шары</p>
+<p data-ind style="--ind:10.4ch">ложа́</p>
+<p data-ind style="--ind:19.0ch">под свитское ржание,</p>
+<p>читаю я</p>
+<p data-ind style="--ind:14.2ch">крестьянам</p>
+<p data-ind style="--ind:35.1ch">о форме</p>
+<p>стихов —</p>
+<p data-ind style="--ind:16.1ch">и о содержании.</p>
+<p>Звонок.</p>
+<p data-ind style="--ind:14.2ch">Луна</p>
+<p data-ind style="--ind:23.8ch">отодвинулась тусклая,</p>
+<p>и я,</p>
+<p data-ind style="--ind:6.6ch">в электричестве,</p>
+<p data-ind style="--ind:37.0ch">стою на эстраде.</p>
+<p>Сидят предо мною</p>
+<p data-ind style="--ind:34.2ch">рязанские,</p>
+<p data-ind style="--ind:54.1ch">тульские,</p>
+<p>почесывают бороды русские,</p>
+<p>ерошат пальцами</p>
+<p data-ind style="--ind:31.3ch">русые пряди.</p>
+<p>Их лица ясны,</p>
+<p data-ind style="--ind:26.6ch">яснее, чем блюдце,</p>
+<p>где надо – хмуреют,</p>
+<p data-ind style="--ind:37.0ch">где надо —</p>
+<p data-ind style="--ind:57.0ch">смеются.</p>
+<p>Пусть тот,</p>
+<p data-ind style="--ind:18.1ch">кто Советам</p>
+<p data-ind style="--ind:39.9ch">не знает цену,</p>
+<p>со мною станет</p>
+<p data-ind style="--ind:27.5ch">от радости пьяным:</p>
+<p>где можно</p>
+<p data-ind style="--ind:19.0ch">еще</p>
+<p data-ind style="--ind:26.6ch">читать во дворце —</p>
+<p>что?</p>
+<p data-ind style="--ind:7.6ch">Стихи!</p>
+<p data-ind style="--ind:19.9ch">Кому?</p>
+<p data-ind style="--ind:32.3ch">Крестьянам!</p>
+<p>Такую страну</p>
+<p data-ind style="--ind:23.8ch">и сравнивать не с чем, —</p>
+<p>где еще</p>
+<p data-ind style="--ind:13.3ch">мыслимы</p>
+<p data-ind style="--ind:30.4ch">подобные вещи?!</p>
+<p>И думаю я</p>
+<p data-ind style="--ind:19.0ch">обо всем,</p>
+<p data-ind style="--ind:36.1ch">как о чуде.</p>
+<p>Такое настало,</p>
+<p data-ind style="--ind:26.6ch">а что еще будет!</p>
+<p>Вижу:</p>
+<p data-ind style="--ind:10.4ch">выходят</p>
+<p data-ind style="--ind:25.6ch">после лекции</p>
+<p>два мужика</p>
+<p data-ind style="--ind:20.9ch">слоновьей комплекции.</p>
+<p>Уселись</p>
+<p data-ind style="--ind:14.2ch">вдвоем</p>
+<p data-ind style="--ind:27.5ch">под стеклянный шар,</p>
+<p>и первый</p>
+<p data-ind style="--ind:17.1ch">второму</p>
+<p data-ind style="--ind:31.3ch">заметил:</p>
+<p>– Мишка,</p>
+<p>оченно хороша —</p>
+<p>эта</p>
+<p data-ind style="--ind:5.7ch">последняя</p>
+<p data-ind style="--ind:24.7ch">была рифмишка.</p>
+<p>И долго еще</p>
+<p data-ind style="--ind:22.8ch">гудят ливадийцы</p>
+<p>на желтых дорожках,</p>
+<p data-ind style="--ind:38.0ch">у синей водицы.</p>
+<blockquote class="cite"><p class="text-author"><em>1927</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_83">
+<h3 class="p-title">Письмо к любимой Молчанова, брошенной им,</h3>
+
+<p class="subtitle">как о том сообщается в № 219 «Комсомольской правды» в стихе по имени «Свидание»</p>
+<p>Слышал —</p>
+<p data-ind style="--ind:19.9ch">вас Молчанов бросил,</p>
+<p>будто</p>
+<p data-ind style="--ind:10.4ch">он</p>
+<p data-ind style="--ind:15.2ch">предпринял это,</p>
+<p>видя,</p>
+<p data-ind style="--ind:9.5ch">что у вас</p>
+<p data-ind style="--ind:25.6ch">под осень</p>
+<p>нет</p>
+<p data-ind style="--ind:6.6ch">«изячного» жакета.</p>
+<p>На косынку</p>
+<p data-ind style="--ind:21.8ch">цвета синьки</p>
+<p>смотрит он</p>
+<p data-ind style="--ind:20.9ch">и цедит еле:</p>
+<p>– Что вы</p>
+<p data-ind style="--ind:18.1ch">ходите в косынке?</p>
+<p>да и…</p>
+<p data-ind style="--ind:10.4ch">мордой постарели?</p>
+<p>Мне</p>
+<p data-ind style="--ind:8.5ch">пожалте</p>
+<p data-ind style="--ind:23.8ch">грудь тугую.</p>
+<p>Ну,</p>
+<p data-ind style="--ind:5.7ch">а если</p>
+<p data-ind style="--ind:17.1ch">нету этаких…</p>
+<p>Мы найдем себе другую</p>
+<p>в разызысканной жакетке. —</p>
+<p>Припомадясь</p>
+<p data-ind style="--ind:24.7ch">и прикрасясь,</p>
+<p>эту</p>
+<p data-ind style="--ind:5.7ch">гадость</p>
+<p data-ind style="--ind:19.0ch">вливши в стих,</p>
+<p>хочет</p>
+<p data-ind style="--ind:10.4ch">он</p>
+<p data-ind style="--ind:15.2ch">марксистский базис</p>
+<p>под жакетку</p>
+<p data-ind style="--ind:22.8ch">подвести.</p>
+<p>«За боль годов,</p>
+<p>за все невзгоды</p>
+<p>глухим сомнениям не быть!</p>
+<p>Под этим мирным небосводом</p>
+<p>хочу смеяться</p>
+<p>и любить».</p>
+<p>Сказано веско.</p>
+<p>Посмотрите, дескать:</p>
+<p>шел я верхом,</p>
+<p data-ind style="--ind:24.7ch">шел я низом,</p>
+<p>строил</p>
+<p data-ind style="--ind:12.3ch">мост в социализм,</p>
+<p>не достроил</p>
+<p data-ind style="--ind:21.8ch">и устал</p>
+<p>и уселся</p>
+<p data-ind style="--ind:15.2ch">у моста́.</p>
+<p>Травка</p>
+<p data-ind style="--ind:12.3ch">выросла</p>
+<p data-ind style="--ind:27.5ch">у мо́ста,</p>
+<p>по мосту́</p>
+<p data-ind style="--ind:16.1ch">идут овечки,</p>
+<p>мы желаем</p>
+<p>– очень просто! —</p>
+<p>отдохнуть</p>
+<p data-ind style="--ind:19.0ch">у этой речки.</p>
+<p>Заверните ваше знамя!</p>
+<p>Перед нами</p>
+<p data-ind style="--ind:21.8ch">ясность вод,</p>
+<p>в бок —</p>
+<p data-ind style="--ind:14.2ch">цветочки,</p>
+<p data-ind style="--ind:32.3ch">а над нами —</p>
+<p>мирный-мирный небосвод.</p>
+<p>Брошенная,</p>
+<p data-ind style="--ind:21.8ch">не бойтесь красивого слога</p>
+<div class="empty-line"></div>
+<p>поэта,</p>
+<p data-ind style="--ind:11.4ch">музой венча́нного!</p>
+<p>Просто</p>
+<p data-ind style="--ind:13.3ch">и строго</p>
+<p>ответьте</p>
+<p data-ind style="--ind:15.2ch">на лиру Молчанова:</p>
+<p>– Прекратите ваши трели!</p>
+<p>Я не знаю,</p>
+<p data-ind style="--ind:19.0ch">я стара ли,</p>
+<p>но вы,</p>
+<p data-ind style="--ind:11.4ch">Молчанов,</p>
+<p data-ind style="--ind:31.3ch">постарели,</p>
+<p>вы</p>
+<p data-ind style="--ind:4.8ch">и ваши пасторали.</p>
+<p>Знаю я —</p>
+<p data-ind style="--ind:17.1ch">в жакетах в этих</p>
+<p>на Петровке</p>
+<p data-ind style="--ind:22.8ch">бабья банда.</p>
+<p>Эти</p>
+<p data-ind style="--ind:7.6ch">польские жакетки</p>
+<p>к нам</p>
+<p data-ind style="--ind:10.4ch">провозят</p>
+<p data-ind style="--ind:26.6ch">контрабандой.</p>
+<p>Чем, служа</p>
+<p data-ind style="--ind:20.9ch">у муз</p>
+<p data-ind style="--ind:30.4ch">по найму,</p>
+<p>на мое</p>
+<p data-ind style="--ind:12.3ch">тряпье</p>
+<p data-ind style="--ind:24.7ch">коситься,</p>
+<p>вы б</p>
+<p data-ind style="--ind:7.6ch">индустриальным займом</p>
+<p>помогли</p>
+<p data-ind style="--ind:15.2ch">рожденью</p>
+<p data-ind style="--ind:34.2ch">ситцев.</p>
+<p>Череп,</p>
+<p data-ind style="--ind:12.3ch">што ль,</p>
+<p data-ind style="--ind:25.6ch">пустеет чаном,</p>
+<p>выбил</p>
+<p data-ind style="--ind:11.4ch">мысли</p>
+<p data-ind style="--ind:23.8ch">грохот лирный?</p>
+<div class="empty-line"></div>
+<p>Это где же</p>
+<p data-ind style="--ind:19.0ch">вы,</p>
+<p data-ind style="--ind:24.7ch">Молчанов,</p>
+<p>небосвод</p>
+<p data-ind style="--ind:17.1ch">узрели</p>
+<p data-ind style="--ind:29.4ch">мирный?</p>
+<p>В гущу</p>
+<p data-ind style="--ind:12.3ch">ваших ро́здыхов,</p>
+<p>под цветочки,</p>
+<p data-ind style="--ind:25.6ch">на реку</p>
+<p>заграничным воздухом</p>
+<p>не доносит гарьку?</p>
+<p>Или</p>
+<p data-ind style="--ind:7.6ch">за любовной блажью</p>
+<p>не видать</p>
+<p data-ind style="--ind:18.1ch">угрозу вражью?</p>
+<p>Литературная шатия,</p>
+<p>успокойте ваши нервы,</p>
+<p>отойдите —</p>
+<p data-ind style="--ind:20.9ch">вы мешаете</p>
+<p>мобилизациям и маневрам.</p>
+<blockquote class="cite"><p class="text-author"><em>1927</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_84">
+<h3 class="p-title">«Массам непонятно»</h3>
+
+<p>Между писателем</p>
+<p data-ind style="--ind:32.3ch">и читателем</p>
+<p>$$$$$$$$$$$$$$$$$$$$стоят посредники,</p>
+<p>и вкус</p>
+<p data-ind style="--ind:11.4ch">у посредника</p>
+<p data-ind style="--ind:35.1ch">самый средненький.</p>
+<p>Этаких</p>
+<p data-ind style="--ind:13.3ch">средненьких</p>
+<p data-ind style="--ind:36.1ch">из посреднической рати</p>
+<p>тыща</p>
+<p data-ind style="--ind:9.5ch">и в критиках</p>
+<p data-ind style="--ind:32.3ch">и в редакторате.</p>
+<p>Куда бы</p>
+<p data-ind style="--ind:14.2ch">мысль твоя</p>
+<p data-ind style="--ind:35.1ch">ни скакала,</p>
+<p>этот</p>
+<p data-ind style="--ind:7.6ch">все</p>
+<p data-ind style="--ind:13.3ch">озирает сонно:</p>
+<p>– Я</p>
+<p data-ind style="--ind:7.6ch">человек</p>
+<p data-ind style="--ind:21.8ch">другого закала.</p>
+<p>Помню, как сейчас,</p>
+<p data-ind style="--ind:36.1ch">в стихах</p>
+<p data-ind style="--ind:51.3ch">у Надсо́на…</p>
+<p>Рабочий</p>
+<p data-ind style="--ind:15.2ch">не любит</p>
+<p data-ind style="--ind:32.3ch">строчек коротеньких.</p>
+<p>А еще</p>
+<p data-ind style="--ind:10.4ch">посредников</p>
+<p data-ind style="--ind:34.2ch">кроет Асеев.</p>
+<p>А знаки препинания?</p>
+<p data-ind style="--ind:38.9ch">Точка —</p>
+<p data-ind style="--ind:54.1ch">как родинка.</p>
+<p>Вы</p>
+<p data-ind style="--ind:5.7ch">стих украшаете,</p>
+<p data-ind style="--ind:35.1ch">точки рассеяв.</p>
+<p>Товарищ Маяковский,</p>
+<p data-ind style="--ind:40.9ch">писали б ямбом,</p>
+<p>двугривенный</p>
+<p data-ind style="--ind:25.6ch">на строчку</p>
+<p data-ind style="--ind:44.6ch">прибавил вам бы. —</p>
+<p>Расскажет</p>
+<p data-ind style="--ind:19.0ch">несколько</p>
+<p data-ind style="--ind:38.0ch">средневековых легенд,</p>
+<p>объяснение</p>
+<p data-ind style="--ind:21.8ch">часа на четыре затянет,</p>
+<p>и ко всему</p>
+<p data-ind style="--ind:19.0ch">присказывает</p>
+<p data-ind style="--ind:44.6ch">унылый интеллигент:</p>
+<p>– Вас</p>
+<p data-ind style="--ind:11.4ch">не понимают</p>
+<p data-ind style="--ind:35.1ch">рабочие и крестьяне. —</p>
+<div class="empty-line"></div>
+<p>Сникает</p>
+<p data-ind style="--ind:16.1ch">автор</p>
+<p data-ind style="--ind:26.6ch">от сознания вины.</p>
+<p>А этот самый</p>
+<p data-ind style="--ind:24.7ch">критик влиятельный</p>
+<p>крестьянина</p>
+<p data-ind style="--ind:22.8ch">видел</p>
+<p data-ind style="--ind:33.2ch">только до войны,</p>
+<p>при покупке</p>
+<p data-ind style="--ind:22.8ch">на даче</p>
+<p data-ind style="--ind:36.1ch">ножки телятины.</p>
+<p>А рабочих</p>
+<p data-ind style="--ind:19.0ch">и того менее —</p>
+<p>случайно</p>
+<p data-ind style="--ind:17.1ch">двух</p>
+<p data-ind style="--ind:24.7ch">во время наводнения.</p>
+<p>Глядели</p>
+<p data-ind style="--ind:14.2ch">с моста</p>
+<p data-ind style="--ind:27.5ch">на места и картины,</p>
+<p>на разлив,</p>
+<p data-ind style="--ind:18.1ch">на плывущие льдины.</p>
+<p>Критик</p>
+<p data-ind style="--ind:14.2ch">обошел умиленно</p>
+<p>двух представителей</p>
+<p data-ind style="--ind:37.0ch">из десяти миллионов.</p>
+<p>Ничего особенного —</p>
+<p data-ind style="--ind:39.9ch">руки и груди…</p>
+<p>Люди – как люди!</p>
+<p>А вечером</p>
+<p data-ind style="--ind:18.1ch">за чаем</p>
+<p data-ind style="--ind:31.3ch">сидел и хвастал:</p>
+<p>– Я вот</p>
+<p data-ind style="--ind:14.2ch">знаю</p>
+<p data-ind style="--ind:22.8ch">рабочий класс-то.</p>
+<p>Я</p>
+<p data-ind style="--ind:2.8ch">душу</p>
+<p data-ind style="--ind:12.3ch">прочел</p>
+<p data-ind style="--ind:24.7ch">за их молчанием —</p>
+<p>ни упадка,</p>
+<p data-ind style="--ind:19.0ch">ни отчаяния.</p>
+<p>Кто может</p>
+<p data-ind style="--ind:19.9ch">читаться</p>
+<p data-ind style="--ind:35.1ch">в этаком классе?</p>
+<p>Только Гоголь,</p>
+<p data-ind style="--ind:26.6ch">только классик.</p>
+<p>А крестьянство?</p>
+<p data-ind style="--ind:29.4ch">Тоже.</p>
+<p data-ind style="--ind:38.9ch">Никак не иначе.</p>
+<p>Как сейчас помню —</p>
+<p data-ind style="--ind:38.9ch">весною, на даче… —</p>
+<p>Этакие разговорчики</p>
+<p data-ind style="--ind:38.9ch">у литераторов</p>
+<p data-ind style="--ind:64.6ch">у нас</p>
+<p>часто</p>
+<p data-ind style="--ind:9.5ch">заменяют</p>
+<p data-ind style="--ind:27.5ch">знание масс.</p>
+<p>И идут</p>
+<p data-ind style="--ind:12.3ch">дореволюционного образца</p>
+<p>творения слова,</p>
+<p data-ind style="--ind:28.5ch">кисти</p>
+<p data-ind style="--ind:38.9ch">и резца.</p>
+<p>И в массу</p>
+<p data-ind style="--ind:17.1ch">плывет</p>
+<p data-ind style="--ind:30.4ch">интеллигентский дар —</p>
+<p>грезы,</p>
+<p data-ind style="--ind:11.4ch">розы</p>
+<p data-ind style="--ind:19.9ch">и звон гитар.</p>
+<p>Прошу</p>
+<p data-ind style="--ind:13.3ch">писателей,</p>
+<p data-ind style="--ind:33.2ch">с перепугу бледных,</p>
+<p>бросить</p>
+<p data-ind style="--ind:14.2ch">высюсюкивать</p>
+<p data-ind style="--ind:40.9ch">стихи для бедных.</p>
+<p>Понимает</p>
+<p data-ind style="--ind:18.1ch">ведущий класс</p>
+<p>и искусство</p>
+<p data-ind style="--ind:20.9ch">не хуже вас.</p>
+<p>Культуру</p>
+<p data-ind style="--ind:16.1ch">высокую</p>
+<p data-ind style="--ind:32.3ch">в массы двигай!</p>
+<p>Такую,</p>
+<p data-ind style="--ind:12.3ch">как и прочим.</p>
+<p>Нужна</p>
+<p data-ind style="--ind:12.3ch">и понятна</p>
+<p data-ind style="--ind:31.3ch">хорошая книга —</p>
+<p>и вам,</p>
+<p data-ind style="--ind:10.4ch">и мне,</p>
+<p data-ind style="--ind:21.8ch">и крестьянам,</p>
+<p data-ind style="--ind:47.5ch">и рабочим.</p>
+<blockquote class="cite"><p class="text-author"><em>1927</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_85">
+<h3 class="p-title">Размышления о Молчанове Иване и о поэзии</h3>
+
+<p>Я взял газету</p>
+<p>и лег на диван.</p>
+<p>Читаю:</p>
+<p data-ind style="--ind:12.3ch">«Скучает</p>
+<p>Молчанов Иван».</p>
+<p>Не скрою, Ванечка:</p>
+<p>скушно и нам.</p>
+<p>И ваши стишонки —</p>
+<p>скуки вина.</p>
+<p>Десятый Октябрь</p>
+<p>у всех на носу,</p>
+<p>а вы</p>
+<p data-ind style="--ind:7.6ch">ухватились</p>
+<p>за чью-то косу.</p>
+<p>Люби́те</p>
+<p data-ind style="--ind:14.2ch">и Машу</p>
+<p>и косы ейные.</p>
+<p>Это</p>
+<p data-ind style="--ind:6.6ch">ваше</p>
+<p>дело семейное.</p>
+<p>Но что нам за толк</p>
+<p>от вашей</p>
+<p data-ind style="--ind:17.1ch">от бабы?!</p>
+<p>Получше</p>
+<p data-ind style="--ind:17.1ch">стишки</p>
+<p>писали хотя бы.</p>
+<p>Но плох ваш роман.</p>
+<p>И стих неказист.</p>
+<p>Вот так</p>
+<p data-ind style="--ind:13.3ch">любил бы</p>
+<p>любой гимназист.</p>
+<p>Вы нам обещаете,</p>
+<p>скушный Ваня,</p>
+<p>на случай нужды</p>
+<p>пойти, барабаня.</p>
+<p>Де, будет</p>
+<p data-ind style="--ind:17.1ch">туман.</p>
+<p>И отверзнете рот,</p>
+<p>на весь</p>
+<p data-ind style="--ind:13.3ch">на туман</p>
+<p>заорете:</p>
+<p>– Вперед! —</p>
+<p>Де,</p>
+<p>– выше взвивайте</p>
+<p>красное знамя!</p>
+<p>Вперед, переплетчики,</p>
+<p>а я —</p>
+<p data-ind style="--ind:9.5ch">за вами. —</p>
+<p>Орать</p>
+<p data-ind style="--ind:10.4ch">«Караул!»,</p>
+<p>попавши в туман?</p>
+<p>На это</p>
+<p data-ind style="--ind:12.3ch">не надо</p>
+<p>большого ума.</p>
+<p>Сегодняшний</p>
+<p data-ind style="--ind:25.6ch">день</p>
+<p>возвеличить вам ли,</p>
+<p>в хвосте</p>
+<p data-ind style="--ind:14.2ch">у событий</p>
+<p>о девушках мямля?!</p>
+<p>Поэт</p>
+<p data-ind style="--ind:9.5ch">настоящий</p>
+<p>вздувает</p>
+<p data-ind style="--ind:15.2ch">заранее</p>
+<p>из искры</p>
+<p data-ind style="--ind:16.1ch">неясной —</p>
+<p>ясное знание.</p>
+<blockquote class="cite"><p class="text-author"><em>1927</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_86">
+<h3 class="p-title">Солдаты Дзержинского</h3>
+
+<div class="epigraph"><p>Вал. М.</p>
+</div>
+<p>Тебе, поэт,</p>
+<p data-ind style="--ind:19.0ch">тебе, певун,</p>
+<p>какое дело</p>
+<p data-ind style="--ind:19.9ch">тебе</p>
+<p data-ind style="--ind:27.5ch">до ГПУ?!</p>
+<p>Железу —</p>
+<p data-ind style="--ind:18.1ch">незачем</p>
+<p data-ind style="--ind:32.3ch">комплименты лестные.</p>
+<p>Тебя</p>
+<p data-ind style="--ind:8.5ch">нельзя</p>
+<p data-ind style="--ind:20.9ch">и славить</p>
+<p data-ind style="--ind:38.0ch">и ни вымести.</p>
+<p>Простыми словами</p>
+<p data-ind style="--ind:35.1ch">говорю —</p>
+<p data-ind style="--ind:52.2ch">о железной</p>
+<p>необходимости.</p>
+<p>Крепче держись-ка!</p>
+<p>Не съесть</p>
+<p data-ind style="--ind:17.1ch">врагу.</p>
+<p>Солдаты</p>
+<p data-ind style="--ind:16.1ch">Дзержинского</p>
+<p>Союз</p>
+<p data-ind style="--ind:10.4ch">берегут.</p>
+<p>Враги вокруг республики рыскают.</p>
+<div class="empty-line"></div>
+<p>Не к месту слабость</p>
+<p data-ind style="--ind:37.0ch">и разнеженность весенняя.</p>
+<p>Будут</p>
+<p data-ind style="--ind:10.4ch">битвы</p>
+<p data-ind style="--ind:21.8ch">громше,</p>
+<p data-ind style="--ind:37.0ch">чем крымское</p>
+<p>землетрясение.</p>
+<p>Есть твердолобые</p>
+<p>вокруг</p>
+<p data-ind style="--ind:12.3ch">и внутри —</p>
+<p>зорче</p>
+<p data-ind style="--ind:10.4ch">и в оба,</p>
+<p>чекист,</p>
+<p data-ind style="--ind:13.3ch">смотри!</p>
+<p>Мы стоим</p>
+<p data-ind style="--ind:19.0ch">с врагом</p>
+<p data-ind style="--ind:34.2ch">о скулу скула́,</p>
+<p>и смерть стоит,</p>
+<p data-ind style="--ind:27.5ch">ожидает жатвы.</p>
+<p>ГПУ —</p>
+<p data-ind style="--ind:13.3ch">это нашей диктатуры кулак</p>
+<p>сжатый.</p>
+<p>Храни пути и речки,</p>
+<p>кровь</p>
+<p data-ind style="--ind:10.4ch">и кров,</p>
+<p>бери врага,</p>
+<p data-ind style="--ind:19.9ch">секретчики,</p>
+<p>и крой,</p>
+<p>КРО!</p>
+<blockquote class="cite"><p class="text-author"><em>1927</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_87">
+<h3 class="p-title">Екатеринбург – Свердловск</h3>
+
+<p>Из снегового,</p>
+<p data-ind style="--ind:24.7ch">слепящего лоска,</p>
+<p>из перепутанных</p>
+<p data-ind style="--ind:31.3ch">сучьев</p>
+<p data-ind style="--ind:42.8ch">и хвои —</p>
+<p>встает</p>
+<p data-ind style="--ind:11.4ch">внезапно</p>
+<p data-ind style="--ind:28.5ch">домами Свердловска</p>
+<p>новый город:</p>
+<p data-ind style="--ind:23.8ch">работник и воин.</p>
+<p>Под Екатеринбургом</p>
+<p data-ind style="--ind:38.9ch">рыли каратики,</p>
+<p>вгрызались</p>
+<p data-ind style="--ind:20.9ch">в мерзлые</p>
+<p data-ind style="--ind:38.9ch">породы и руды —</p>
+<p>чтоб на грудях</p>
+<p data-ind style="--ind:25.6ch">коронованной Катьки</p>
+<p>переливались</p>
+<p data-ind style="--ind:24.7ch">изумруды.</p>
+<p>У штолен</p>
+<p data-ind style="--ind:17.1ch">в боках</p>
+<p>корпели,</p>
+<p data-ind style="--ind:16.1ch">пока —</p>
+<p>Октябрь</p>
+<p data-ind style="--ind:15.2ch">из шахт</p>
+<p data-ind style="--ind:29.4ch">на улицы ринул,</p>
+<p>и…</p>
+<p data-ind style="--ind:5.7ch">разослала</p>
+<p data-ind style="--ind:23.8ch">октябрьская ломка</p>
+<p>к чертям</p>
+<p data-ind style="--ind:16.1ch">орлов Екатерины</p>
+<p>и к богу —</p>
+<p data-ind style="--ind:18.1ch">Екатерины</p>
+<p data-ind style="--ind:38.0ch">потомка.</p>
+<p>И грабя</p>
+<p data-ind style="--ind:14.2ch">и испепеляя,</p>
+<p>орда растакая-то</p>
+<p>прошла</p>
+<p data-ind style="--ind:13.3ch">по городу,</p>
+<p data-ind style="--ind:31.3ch">войну волоча.</p>
+<p>Порол Пепеляев.</p>
+<p>Свирепствовал Га́йда.</p>
+<p>Орлом</p>
+<p data-ind style="--ind:12.3ch">клевался</p>
+<p data-ind style="--ind:28.5ch">верховный Колчак.</p>
+<p>Потухло</p>
+<p data-ind style="--ind:15.2ch">знамен</p>
+<p data-ind style="--ind:28.5ch">и пожаров пламя,</p>
+<p>и лишь</p>
+<p data-ind style="--ind:13.3ch">от него</p>
+<p data-ind style="--ind:26.6ch">как будто ожог,</p>
+<p>сегодня</p>
+<p data-ind style="--ind:14.2ch">горит —</p>
+<p data-ind style="--ind:29.4ch">временам на память —</p>
+<p>в свердловском небе</p>
+<p data-ind style="--ind:37.0ch">красный флажок.</p>
+<p>Под ним</p>
+<p data-ind style="--ind:16.1ch">с простора</p>
+<p data-ind style="--ind:35.1ch">от снега светлого</p>
+<p>встает</p>
+<p data-ind style="--ind:11.4ch">новорожденный</p>
+<p data-ind style="--ind:40.9ch">город Све́рдлова.</p>
+<p>Полунебоскребы</p>
+<p data-ind style="--ind:31.3ch">лесами поднял,</p>
+<p>чтоб в электричестве</p>
+<p data-ind style="--ind:38.0ch">мыть вечера́,</p>
+<p>а рядом —</p>
+<p data-ind style="--ind:18.1ch">гриб,</p>
+<p data-ind style="--ind:27.5ch">дыра,</p>
+<p data-ind style="--ind:37.0ch">преисподняя,</p>
+<p>как будто</p>
+<p data-ind style="--ind:18.1ch">у города</p>
+<p data-ind style="--ind:32.3ch">нету</p>
+<p data-ind style="--ind:39.9ch">«сегодня»,</p>
+<p>а только —</p>
+<p data-ind style="--ind:19.9ch">«завтра»</p>
+<p data-ind style="--ind:35.1ch">и «вчера».</p>
+<p>В санях</p>
+<p data-ind style="--ind:14.2ch">промежду</p>
+<p data-ind style="--ind:32.3ch">бирж и трестов</p>
+<p>свисти</p>
+<p data-ind style="--ind:12.3ch">во весь</p>
+<p data-ind style="--ind:25.6ch">широченный проспект.</p>
+<p>И…</p>
+<p data-ind style="--ind:6.6ch">заколдованное место:</p>
+<p>вдруг</p>
+<p data-ind style="--ind:9.5ch">проспект</p>
+<p data-ind style="--ind:26.6ch">обрывает разбег.</p>
+<p>Просыпали</p>
+<p data-ind style="--ind:20.9ch">в ночь</p>
+<p data-ind style="--ind:32.3ch">расчернее могилы</p>
+<p>звезды-табачишко</p>
+<p data-ind style="--ind:33.2ch">из неба-кисета.</p>
+<p>И грудью</p>
+<p data-ind style="--ind:17.1ch">топок</p>
+<p data-ind style="--ind:28.5ch">дышут Тагилы,</p>
+<p>да трубки</p>
+<p data-ind style="--ind:17.1ch">заводов</p>
+<p data-ind style="--ind:31.3ch">курят в Исети.</p>
+<p>У этого</p>
+<p data-ind style="--ind:13.3ch">города</p>
+<p data-ind style="--ind:25.6ch">нету традиций,</p>
+<p>бульвара,</p>
+<p data-ind style="--ind:17.1ch">дворца,</p>
+<p data-ind style="--ind:30.4ch">фонтана и неги.</p>
+<p>У нас</p>
+<p data-ind style="--ind:10.4ch">на глазах</p>
+<p data-ind style="--ind:26.6ch">городище родится</p>
+<p>из воли</p>
+<p data-ind style="--ind:14.2ch">Урала,</p>
+<p data-ind style="--ind:25.6ch">труда</p>
+<p data-ind style="--ind:35.1ch">и энергии!</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_88">
+<h3 class="p-title">Две культуры</h3>
+
+<p>Пошел я в гости</p>
+<p data-ind style="--ind:29.4ch">(в те года),</p>
+<p>не вспомню имя-отчества,</p>
+<p>но собиралось</p>
+<p data-ind style="--ind:26.6ch">у мадам</p>
+<p>культурнейшее общество.</p>
+<div class="empty-line"></div>
+<p>Еда</p>
+<p data-ind style="--ind:6.6ch">и поэтам —</p>
+<p>вещь нужная.</p>
+<p>И я</p>
+<p data-ind style="--ind:6.6ch">поэтому</p>
+<p>сижу</p>
+<p data-ind style="--ind:9.5ch">и ужинаю.</p>
+<p>Гляжу,</p>
+<p data-ind style="--ind:11.4ch">культурой поражен,</p>
+<p>умильно губки сжав.</p>
+<p>Никто</p>
+<p data-ind style="--ind:12.3ch">не режет</p>
+<p data-ind style="--ind:28.5ch">рыб ножом,</p>
+<p>никто</p>
+<p data-ind style="--ind:11.4ch">не ест с ножа.</p>
+<p>Поевши,</p>
+<p data-ind style="--ind:16.1ch">душу веселя,</p>
+<p>они</p>
+<p data-ind style="--ind:6.6ch">одной ногой</p>
+<p>разделывали</p>
+<p data-ind style="--ind:22.8ch">вензеля,</p>
+<p>увлечены тангой.</p>
+<p>Потом</p>
+<p data-ind style="--ind:12.3ch">внимали с мужеством,</p>
+<p>упившись</p>
+<p data-ind style="--ind:18.1ch">разных зелий,</p>
+<p>романсы</p>
+<p data-ind style="--ind:16.1ch">(для замужества!)</p>
+<p>двух мадмуазелей.</p>
+<p>А после</p>
+<p data-ind style="--ind:14.2ch">пучили живот</p>
+<p>утробным</p>
+<p data-ind style="--ind:18.1ch">низким ржаньем,</p>
+<p>слушая,</p>
+<p data-ind style="--ind:14.2ch">кто с кем живет</p>
+<p>и у кого</p>
+<p data-ind style="--ind:14.2ch">на содержании.</p>
+<p>Графине</p>
+<p data-ind style="--ind:15.2ch">граф</p>
+<p data-ind style="--ind:23.8ch">дает манто,</p>
+<p>сияет</p>
+<p data-ind style="--ind:10.4ch">снег манжет…</p>
+<p>Чего еще?</p>
+<p data-ind style="--ind:18.1ch">Сплошной бонтон.</p>
+<p>Сплошное бламанже.</p>
+<p>Гостям вослед</p>
+<p data-ind style="--ind:25.6ch">ушли когда</p>
+<p>два</p>
+<p data-ind style="--ind:5.7ch">заспанных лакея,</p>
+<p>вызывается</p>
+<p data-ind style="--ind:20.9ch">к мадам</p>
+<p>кухарка Пелагея.</p>
+<p>«Пелагея,</p>
+<p data-ind style="--ind:17.1ch">что такое?</p>
+<p>где еще кусок</p>
+<p data-ind style="--ind:25.6ch">жаркое?!»</p>
+<p>Мадам,</p>
+<p data-ind style="--ind:13.3ch">как горилла,</p>
+<p>орет,</p>
+<p data-ind style="--ind:8.5ch">от гнева розовая:</p>
+<p>«Снова</p>
+<p data-ind style="--ind:13.3ch">суп переварила,</p>
+<p>некультурное рыло,</p>
+<p>дура стоеросовая!»</p>
+<p>Так,</p>
+<p data-ind style="--ind:7.6ch">отдавая дань годам,</p>
+<p>поматерив на кухне,</p>
+<p>живет</p>
+<p data-ind style="--ind:10.4ch">культурная мадам</p>
+<p>и с жиру</p>
+<p data-ind style="--ind:15.2ch">мордой пухнет.</p>
+<p>В Париже</p>
+<p data-ind style="--ind:18.1ch">теперь</p>
+<p data-ind style="--ind:29.4ch">мадам и родня,</p>
+<p>а новый</p>
+<p data-ind style="--ind:14.2ch">советский быт</p>
+<p>ведет</p>
+<p data-ind style="--ind:9.5ch">работницу</p>
+<p data-ind style="--ind:28.5ch">к новым дням</p>
+<p>от примусов</p>
+<p data-ind style="--ind:21.8ch">и от плит.</p>
+<div class="empty-line"></div>
+<p>Культура</p>
+<p data-ind style="--ind:17.1ch">у нас —</p>
+<p data-ind style="--ind:30.4ch">не роман да балы,</p>
+<p>не те</p>
+<p data-ind style="--ind:8.5ch">танцевальные пары.</p>
+<p>Мы будем</p>
+<p data-ind style="--ind:18.1ch">варить</p>
+<p data-ind style="--ind:30.4ch">и мыть полы,</p>
+<p>но только</p>
+<p data-ind style="--ind:18.1ch">совсем не для барынь.</p>
+<p>Работа</p>
+<p data-ind style="--ind:12.3ch">не знает</p>
+<p data-ind style="--ind:27.5ch">ни баб, ни мужчин,</p>
+<p>ни белый труд</p>
+<p data-ind style="--ind:26.6ch">и ни черный.</p>
+<p>Ткачихе с ткачом</p>
+<p data-ind style="--ind:31.3ch">одинаковый чин</p>
+<p>на фабрике</p>
+<p data-ind style="--ind:20.9ch">раскрепощенной.</p>
+<p>Вглубь, революция!</p>
+<p data-ind style="--ind:35.1ch">Нашей стране</p>
+<p>другую</p>
+<p data-ind style="--ind:13.3ch">дорогу</p>
+<p data-ind style="--ind:25.6ch">давая,</p>
+<p>расти</p>
+<p data-ind style="--ind:10.4ch">голова</p>
+<p data-ind style="--ind:22.8ch">другая</p>
+<p data-ind style="--ind:34.2ch">на ней,</p>
+<p>осмысленная</p>
+<p data-ind style="--ind:23.8ch">и трудовая.</p>
+<p>Культура</p>
+<p data-ind style="--ind:16.1ch">новая,</p>
+<p data-ind style="--ind:27.5ch">здравствуй!</p>
+<p>Смотри</p>
+<p data-ind style="--ind:14.2ch">и Москва и Харьков —</p>
+<p>в Советах</p>
+<p data-ind style="--ind:18.1ch">правят государством</p>
+<p>крестьянка</p>
+<p data-ind style="--ind:19.9ch">и кухарка.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_89">
+<h3 class="p-title">Служака</h3>
+
+<p>Появились</p>
+<p data-ind style="--ind:19.9ch">молодые</p>
+<p>превоспитанные люди —</p>
+<p>Мопров</p>
+<p data-ind style="--ind:15.2ch">знаки золотые</p>
+<p>им</p>
+<p data-ind style="--ind:4.8ch">увенчивают груди.</p>
+<p>Парт-комар</p>
+<p data-ind style="--ind:21.8ch">из МКК</p>
+<p>не подточит</p>
+<p data-ind style="--ind:21.8ch">парню</p>
+<p data-ind style="--ind:34.2ch">носа:</p>
+<p>к сроку</p>
+<p data-ind style="--ind:13.3ch">вписана</p>
+<p data-ind style="--ind:28.5ch">строка</p>
+<p>проф-</p>
+<p data-ind style="--ind:11.4ch">и парт-</p>
+<p data-ind style="--ind:24.7ch">и прочих взносов.</p>
+<p>Честен он,</p>
+<p data-ind style="--ind:19.0ch">как честен вол.</p>
+<p>В место</p>
+<p data-ind style="--ind:14.2ch">в собственное</p>
+<p data-ind style="--ind:39.9ch">вросся</p>
+<p>и не видит</p>
+<p data-ind style="--ind:19.0ch">ничего</p>
+<p>дальше</p>
+<p data-ind style="--ind:13.3ch">собственного носа.</p>
+<p>Коммунизм</p>
+<p data-ind style="--ind:21.8ch">по книге сдав,</p>
+<p>перевызубривши «измы»,</p>
+<p>он</p>
+<p data-ind style="--ind:4.8ch">покончил навсегда</p>
+<p>с мыслями</p>
+<p data-ind style="--ind:19.9ch">о коммунизме.</p>
+<p>Что заглядывать далече?!</p>
+<p>Циркуляр</p>
+<p data-ind style="--ind:18.1ch">сиди</p>
+<p data-ind style="--ind:26.6ch">и жди.</p>
+<p>– Нам, мол,</p>
+<p data-ind style="--ind:22.8ch">с вами</p>
+<p data-ind style="--ind:35.1ch">думать неча,</p>
+<p>если</p>
+<p data-ind style="--ind:8.5ch">думают вожди. —</p>
+<p>Мелких дельцев</p>
+<p data-ind style="--ind:29.4ch">пару шор</p>
+<p>он</p>
+<p data-ind style="--ind:4.8ch">надел</p>
+<p data-ind style="--ind:15.2ch">на глаза оба,</p>
+<p>чтоб служилось</p>
+<p data-ind style="--ind:28.5ch">хорошо,</p>
+<p>безмятежно,</p>
+<p data-ind style="--ind:22.8ch">узколобо.</p>
+<p>День – этап</p>
+<p data-ind style="--ind:22.8ch">растрат и лести,</p>
+<p>день,</p>
+<p data-ind style="--ind:8.5ch">когда</p>
+<p data-ind style="--ind:19.0ch">простор подлизам, —</p>
+<p>это</p>
+<p data-ind style="--ind:5.7ch">для него</p>
+<p data-ind style="--ind:20.9ch">и есть</p>
+<p>самый</p>
+<p data-ind style="--ind:11.4ch">рассоциализм.</p>
+<p>До коммуны</p>
+<p data-ind style="--ind:22.8ch">перегон</p>
+<p>не покрыть</p>
+<p data-ind style="--ind:20.9ch">на этой кляче,</p>
+<p>как нарочно</p>
+<p data-ind style="--ind:22.8ch">создан</p>
+<p data-ind style="--ind:34.2ch">он</p>
+<p>для чиновничьих делячеств.</p>
+<p>Блещут</p>
+<p data-ind style="--ind:14.2ch">знаки золотые,</p>
+<p>гордо</p>
+<p data-ind style="--ind:10.4ch">выпячены</p>
+<p data-ind style="--ind:29.4ch">груди,</p>
+<p>ходят</p>
+<p data-ind style="--ind:10.4ch">тихо</p>
+<p data-ind style="--ind:19.0ch">молодые</p>
+<p>приспособленные люди.</p>
+<p>О коряги</p>
+<p data-ind style="--ind:17.1ch">якорятся</p>
+<p>там,</p>
+<p data-ind style="--ind:7.6ch">где тихая вода…</p>
+<p>А на стенке</p>
+<p data-ind style="--ind:20.9ch">декорацией</p>
+<p>Карлы-марлы борода.</p>
+<p>Мы томимся неизвестностью,</p>
+<p>что нам делать</p>
+<p data-ind style="--ind:26.6ch">с ихней честностью?</p>
+<p>Комсомолец,</p>
+<p data-ind style="--ind:24.7ch">живя</p>
+<p data-ind style="--ind:34.2ch">в твои лета́,</p>
+<p>октябрьским</p>
+<p data-ind style="--ind:23.8ch">озоном</p>
+<p data-ind style="--ind:37.0ch">дыша,</p>
+<p>помни,</p>
+<p data-ind style="--ind:13.3ch">что каждый день —</p>
+<p data-ind style="--ind:48.4ch">этап,</p>
+<p>к цели</p>
+<p data-ind style="--ind:11.4ch">намеченной</p>
+<p data-ind style="--ind:33.2ch">шаг.</p>
+<p>Не наши —</p>
+<p data-ind style="--ind:19.9ch">которые</p>
+<p data-ind style="--ind:35.1ch">времени в зад</p>
+<p>уперли</p>
+<p data-ind style="--ind:13.3ch">лбов</p>
+<p data-ind style="--ind:21.8ch">медь;</p>
+<p>быть коммунистом —</p>
+<p data-ind style="--ind:39.9ch">значит дерзать,</p>
+<p>думать,</p>
+<p data-ind style="--ind:13.3ch">хотеть,</p>
+<p data-ind style="--ind:25.6ch">сметь.</p>
+<p>У нас</p>
+<p data-ind style="--ind:10.4ch">еще</p>
+<p data-ind style="--ind:18.1ch">не Эдем и рай —</p>
+<p>мещанская</p>
+<p data-ind style="--ind:20.9ch">тина с цвелью.</p>
+<div class="empty-line"></div>
+<p>Работая,</p>
+<p data-ind style="--ind:15.2ch">мелочи соразмеряй</p>
+<p>с огромной</p>
+<p data-ind style="--ind:20.9ch">поставленной целью.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_90">
+<h3 class="p-title">Критика самокритики</h3>
+
+<p>Модою —</p>
+<p data-ind style="--ind:19.0ch">объяты все:</p>
+<p>и размашисто</p>
+<p data-ind style="--ind:25.6ch">и куце,</p>
+<p>словно</p>
+<p data-ind style="--ind:12.3ch">белка в колесе</p>
+<p>каждый</p>
+<p data-ind style="--ind:14.2ch">самокритикуется.</p>
+<p>Сам себя</p>
+<p data-ind style="--ind:16.1ch">совбюрократ</p>
+<p>бьет</p>
+<p data-ind style="--ind:7.6ch">в чиновничие перси.</p>
+<p>«Я</p>
+<p data-ind style="--ind:4.8ch">всегда</p>
+<p data-ind style="--ind:16.1ch">советам рад.</p>
+<p>Критикуйте!</p>
+<p data-ind style="--ind:22.8ch">Я —</p>
+<p data-ind style="--ind:30.4ch">без спеси.</p>
+<p>Но…</p>
+<p>С тенгазное мычанье…</p>
+<p>Где</p>
+<p data-ind style="--ind:5.7ch">в рабкоре</p>
+<p data-ind style="--ind:23.8ch">толку статься?</p>
+<p>Вы</p>
+<p data-ind style="--ind:5.7ch">пишите замечания</p>
+<p>и пускайте</p>
+<p data-ind style="--ind:19.9ch">по инстанциям».</p>
+<p>Самокритик</p>
+<p data-ind style="--ind:23.8ch">совдурак</p>
+<p>рассуждает,</p>
+<p data-ind style="--ind:20.9ch">помпадурясь:</p>
+<p>«Я же ж</p>
+<p data-ind style="--ind:14.2ch">критике</p>
+<p data-ind style="--ind:29.4ch">не враг.</p>
+<p>Но рабкорь —</p>
+<p data-ind style="--ind:25.6ch">разводит дурость.</p>
+<p>Критикуйте!</p>
+<p data-ind style="--ind:22.8ch">Не обижен.</p>
+<p>Здравым</p>
+<p data-ind style="--ind:16.1ch">мыслям</p>
+<p data-ind style="--ind:30.4ch">сердце радо.</p>
+<p>Но…</p>
+<p data-ind style="--ind:8.5ch">чтоб критик</p>
+<p data-ind style="--ind:31.3ch">был</p>
+<p data-ind style="--ind:38.9ch">не ниже,</p>
+<p>чем</p>
+<p data-ind style="--ind:6.6ch">семнадцтого разряда».</p>
+<p>Сладкогласый</p>
+<p data-ind style="--ind:25.6ch">и ретивый</p>
+<p>критикует подхалим.</p>
+<p>С этой</p>
+<p data-ind style="--ind:11.4ch">самой</p>
+<p data-ind style="--ind:22.8ch">директивы</p>
+<p>не был</p>
+<p data-ind style="--ind:12.3ch">им</p>
+<p data-ind style="--ind:17.1ch">никто</p>
+<p data-ind style="--ind:28.5ch">хвалим.</p>
+<p>Сутки</p>
+<p data-ind style="--ind:11.4ch">сряду</p>
+<p data-ind style="--ind:21.8ch">могут крыть</p>
+<p>тех,</p>
+<p data-ind style="--ind:6.6ch">кого</p>
+<p data-ind style="--ind:15.2ch">покрыли свыше,</p>
+<p>чтоб начальник,</p>
+<p data-ind style="--ind:29.4ch">видя прыть,</p>
+<p>их</p>
+<p data-ind style="--ind:4.8ch">из штатов бы</p>
+<p data-ind style="--ind:28.5ch">не вышиб.</p>
+<p>Важно</p>
+<p data-ind style="--ind:12.3ch">пялят</p>
+<p data-ind style="--ind:22.8ch">взор спецы́</p>
+<p>на критическую моду, —</p>
+<p>дескать —</p>
+<p data-ind style="--ind:18.1ch">пойте,</p>
+<p data-ind style="--ind:29.4ch">крит-певцы,</p>
+<p>языком</p>
+<p data-ind style="--ind:14.2ch">толчите воду.</p>
+<p>Много</p>
+<p data-ind style="--ind:12.3ch">было</p>
+<p data-ind style="--ind:21.8ch">каждый год</p>
+<p>разударнейших кампаний.</p>
+<p>Быть</p>
+<p data-ind style="--ind:9.5ch">тебе</p>
+<p data-ind style="--ind:17.1ch">в архиве мод —</p>
+<p>мода</p>
+<p data-ind style="--ind:8.5ch">на самокопанье.</p>
+<p>А рабкор?</p>
+<p data-ind style="--ind:18.1ch">Рабкор —</p>
+<p data-ind style="--ind:36.1ch">смотрите! —</p>
+<p>приуныл</p>
+<p data-ind style="--ind:16.1ch">и смотрит криво:</p>
+<p>от подобных</p>
+<p data-ind style="--ind:23.8ch">самокритик</p>
+<p>у него</p>
+<p data-ind style="--ind:11.4ch">трещит</p>
+<p data-ind style="--ind:24.7ch">загривок.</p>
+<p>Безработные ручища</p>
+<p>тычет</p>
+<p data-ind style="--ind:10.4ch">зря</p>
+<p data-ind style="--ind:16.1ch">в карманы он.</p>
+<p>Он —</p>
+<p data-ind style="--ind:10.4ch">обдернут,</p>
+<p data-ind style="--ind:27.5ch">он —</p>
+<p data-ind style="--ind:37.0ch">прочищен,</p>
+<p>он зажат</p>
+<p data-ind style="--ind:16.1ch">и сокращен.</p>
+<p>Лава фраз —</p>
+<p data-ind style="--ind:22.8ch">не выплыть вплавь.</p>
+<p>Где размашисто,</p>
+<p data-ind style="--ind:29.4ch">где куце,</p>
+<p>модный</p>
+<p data-ind style="--ind:14.2ch">лозунг</p>
+<p data-ind style="--ind:26.6ch">оседлав,</p>
+<p>каждый —</p>
+<p data-ind style="--ind:19.0ch">самокритикуется.</p>
+<p>Граждане,</p>
+<p data-ind style="--ind:18.1ch">вы не врите-ка,</p>
+<p>что это —</p>
+<p data-ind style="--ind:17.1ch">самокритика!</p>
+<p>Покамест</p>
+<p data-ind style="--ind:18.1ch">точат начальники</p>
+<p>демократические лясы,</p>
+<p>меж нами</p>
+<p data-ind style="--ind:18.1ch">живут молчальники —</p>
+<p>овцы</p>
+<p data-ind style="--ind:9.5ch">рабочего класса.</p>
+<p>А пока</p>
+<p data-ind style="--ind:12.3ch">молчим по-рабьи,</p>
+<p>бывших</p>
+<p data-ind style="--ind:14.2ch">белых</p>
+<p data-ind style="--ind:25.6ch">крепнут орды —</p>
+<p>рвут,</p>
+<p data-ind style="--ind:8.5ch">насилуют</p>
+<p data-ind style="--ind:26.6ch">и грабят,</p>
+<p>непокорным —</p>
+<p data-ind style="--ind:27.5ch">плющат морды.</p>
+<p>Молчалиных</p>
+<p data-ind style="--ind:23.8ch">кожа</p>
+<p>устроена хи́тро:</p>
+<p>плюнут им</p>
+<p data-ind style="--ind:19.9ch">в рожу —</p>
+<p>рожу вытрут.</p>
+<p>«Не по рылу грохот нам</p>
+<p>где ж нам</p>
+<p data-ind style="--ind:17.1ch">жаловаться?</p>
+<p>Не прощаться ж</p>
+<p data-ind style="--ind:29.4ch">с крохотным</p>
+<p>с нашим</p>
+<p data-ind style="--ind:15.2ch">с жалованьицем».</p>
+<p>Полчаса</p>
+<p data-ind style="--ind:15.2ch">в кутке</p>
+<p data-ind style="--ind:28.5ch">покипят,</p>
+<p>чтоб снова</p>
+<p data-ind style="--ind:19.0ch">дрожать начать.</p>
+<p>Эй,</p>
+<p data-ind style="--ind:6.6ch">проснитесь, которые спят!</p>
+<p>Разоблачай</p>
+<p data-ind style="--ind:20.9ch">с головы до пят.</p>
+<p>Товарищ,</p>
+<p data-ind style="--ind:17.1ch">не смей молчать!</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_91">
+<h3 class="p-title">«Общее» и «мое»</h3>
+
+<div class="epigraph"><p>Чуть-чуть еще, и он почти б был положительнейший тип.</p>
+</div>
+<p>Иван Иваныч —</p>
+<p data-ind style="--ind:30.4ch">чуть не «вождь»,</p>
+<p>дана</p>
+<p data-ind style="--ind:8.5ch">в ладонь</p>
+<p data-ind style="--ind:23.8ch">вожжа ему.</p>
+<p>К нему</p>
+<p data-ind style="--ind:13.3ch">идет</p>
+<p data-ind style="--ind:21.8ch">бумажный дождь</p>
+<p>с припиской —</p>
+<p data-ind style="--ind:27.5ch">«уважаемый».</p>
+<p>В делах умен,</p>
+<p data-ind style="--ind:23.8ch">в работе —</p>
+<p data-ind style="--ind:43.7ch">быстр.</p>
+<p>Кичиться —</p>
+<p data-ind style="--ind:22.8ch">нет привычек.</p>
+<p>Он</p>
+<p data-ind style="--ind:5.7ch">добросовестный службист —</p>
+<p>не вор,</p>
+<p data-ind style="--ind:12.3ch">не волокитчик.</p>
+<p>Велик</p>
+<p data-ind style="--ind:12.3ch">его</p>
+<p data-ind style="--ind:18.1ch">партийный стаж,</p>
+<p>взгляни в билет —</p>
+<p data-ind style="--ind:33.2ch">и ахни!</p>
+<p>Карманы в ручках,</p>
+<p data-ind style="--ind:34.2ch">а уста ж</p>
+<p>сахарного сахарней.</p>
+<p>На зависть</p>
+<p data-ind style="--ind:19.9ch">легкость языка,</p>
+<p>уверенно</p>
+<p data-ind style="--ind:17.1ch">и пусто</p>
+<p>он,</p>
+<p data-ind style="--ind:5.7ch">взяв путевку из ЭМКА,</p>
+<p>бубнит</p>
+<p data-ind style="--ind:12.3ch">под Златоуста.</p>
+<p>Поет</p>
+<p data-ind style="--ind:9.5ch">на соловьиный лад,</p>
+<p>играет</p>
+<p data-ind style="--ind:11.4ch">слов</p>
+<p data-ind style="--ind:19.9ch">оправою</p>
+<p>«о здравии комсомолят,</p>
+<p>о женском равноправии».</p>
+<p>И, сняв</p>
+<p data-ind style="--ind:14.2ch">служебные гужи,</p>
+<p>узнавши,</p>
+<p data-ind style="--ind:17.1ch">час который,</p>
+<p>домой</p>
+<p data-ind style="--ind:11.4ch">приедет, отслужив,</p>
+<p>и…</p>
+<p data-ind style="--ind:5.7ch">опускает шторы.</p>
+<p>Распустит</p>
+<p data-ind style="--ind:18.1ch">он</p>
+<p data-ind style="--ind:22.8ch">жилет…</p>
+<p data-ind style="--ind:37.0ch">и здесь,</p>
+<p>– здесь</p>
+<p data-ind style="--ind:14.2ch">частной жизни часики! —</p>
+<p>преображается</p>
+<p data-ind style="--ind:26.6ch">весь</p>
+<p>по-третье-мещански.</p>
+<p>Чуть-чуть</p>
+<p data-ind style="--ind:18.1ch">не с декабристов</p>
+<p data-ind style="--ind:48.4ch">род —</p>
+<p>хоть предков</p>
+<p data-ind style="--ind:23.8ch">в рамы рамьте!</p>
+<p>Но</p>
+<p data-ind style="--ind:5.7ch">сына</p>
+<p data-ind style="--ind:15.2ch">за уши</p>
+<p data-ind style="--ind:27.5ch">дерет</p>
+<p>за леность в политграмоте.</p>
+<p>Орет кухарке,</p>
+<p data-ind style="--ind:24.7ch">разъярясь,</p>
+<p>супом</p>
+<p data-ind style="--ind:11.4ch">усом</p>
+<p data-ind style="--ind:19.9ch">капая:</p>
+<p>«Не суп, а квас,</p>
+<p data-ind style="--ind:27.5ch">который раз,</p>
+<p>пермячка сиволапая!..»</p>
+<p>Живешь века,</p>
+<p data-ind style="--ind:24.7ch">века учась</p>
+<p>(гении</p>
+<p data-ind style="--ind:12.3ch">не ро́дятся).</p>
+<p>Под граммофон</p>
+<p data-ind style="--ind:29.4ch">с подругой</p>
+<p data-ind style="--ind:49.4ch">час</p>
+<p>под сенью штор</p>
+<p data-ind style="--ind:29.4ch">фокстротится.</p>
+<p>Жена</p>
+<p data-ind style="--ind:10.4ch">с похлебкой из пшена</p>
+<p>сокращена</p>
+<p data-ind style="--ind:19.9ch">за древностью.</p>
+<p>Его</p>
+<p data-ind style="--ind:6.6ch">вторая зам-жена</p>
+<p>и хороша,</p>
+<p data-ind style="--ind:18.1ch">и сложена,</p>
+<p>и вымучена ревностью.</p>
+<p>Елозя</p>
+<p data-ind style="--ind:10.4ch">лапой по ногам,</p>
+<p>ероша</p>
+<p data-ind style="--ind:11.4ch">юбок утлость,</p>
+<p>он вертит</p>
+<p data-ind style="--ind:17.1ch">по́д носом наган:</p>
+<p>«Ты с кем</p>
+<p data-ind style="--ind:18.1ch">сегодня</p>
+<p data-ind style="--ind:31.3ch">путалась?..»</p>
+<p>Пожил,</p>
+<p data-ind style="--ind:13.3ch">и отошел,</p>
+<p data-ind style="--ind:31.3ch">и лег,</p>
+<p>а ночь</p>
+<p data-ind style="--ind:11.4ch">научит нити…</p>
+<p>Попробуйте,</p>
+<p data-ind style="--ind:22.8ch">под потолок</p>
+<p>теперь</p>
+<p data-ind style="--ind:11.4ch">к нему</p>
+<p data-ind style="--ind:23.8ch">взгляните!</p>
+<p>И сразу</p>
+<p data-ind style="--ind:13.3ch">он</p>
+<p data-ind style="--ind:18.1ch">вскочил и взвыл.</p>
+<p>Рассердится</p>
+<p data-ind style="--ind:22.8ch">и визгнет:</p>
+<p>«Не смейте</p>
+<p data-ind style="--ind:19.9ch">вмешиваться</p>
+<p data-ind style="--ind:43.7ch">вы</p>
+<p>в интимность</p>
+<p data-ind style="--ind:24.7ch">частной жизни!»</p>
+<p>Мы вовсе</p>
+<p data-ind style="--ind:17.1ch">не хотим бузить.</p>
+<p>Мы кроем</p>
+<p data-ind style="--ind:19.0ch">быт столетний.</p>
+<p>Но, боже…</p>
+<p data-ind style="--ind:19.9ch">Марксе, упаси</p>
+<p>нам</p>
+<p data-ind style="--ind:6.6ch">заниматься сплетней!</p>
+<p>Не будем</p>
+<p data-ind style="--ind:17.1ch">в скважины смотреть</p>
+<p>на дрязги</p>
+<p data-ind style="--ind:17.1ch">в вашей комнате.</p>
+<p>У вас</p>
+<p data-ind style="--ind:9.5ch">на дом</p>
+<p data-ind style="--ind:21.8ch">из суток —</p>
+<p data-ind style="--ind:41.8ch">треть,</p>
+<div class="empty-line"></div>
+<p>но знайте</p>
+<p data-ind style="--ind:17.1ch">и помните:</p>
+<p>глядит</p>
+<p data-ind style="--ind:12.3ch">мещанская толпа,</p>
+<p>мусолит</p>
+<p data-ind style="--ind:15.2ch">стол и ложе…</p>
+<p>Как</p>
+<p data-ind style="--ind:7.6ch">под стекляннейший колпак,</p>
+<p>на время</p>
+<p data-ind style="--ind:17.1ch">жизнь положим.</p>
+<p>Идя</p>
+<p data-ind style="--ind:7.6ch">сквозь быт</p>
+<p data-ind style="--ind:27.5ch">мещанских клик,</p>
+<p>с брезгливостью</p>
+<p data-ind style="--ind:29.4ch">преувеличенной,</p>
+<p>мы</p>
+<p data-ind style="--ind:5.7ch">переменим</p>
+<p data-ind style="--ind:26.6ch">жизни лик,</p>
+<p>и общей,</p>
+<p data-ind style="--ind:16.1ch">и личной.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_92">
+<h3 class="p-title">Казань</h3>
+
+<p>Стара,</p>
+<p data-ind style="--ind:11.4ch">коса</p>
+<p>стоит</p>
+<p data-ind style="--ind:10.4ch">Казань.</p>
+<p>Шумит</p>
+<p data-ind style="--ind:13.3ch">бурун:</p>
+<p>«Шурум…</p>
+<p data-ind style="--ind:19.0ch">бурум…»</p>
+<p>По-родному</p>
+<p data-ind style="--ind:22.8ch">тараторя,</p>
+<p>снегом</p>
+<p data-ind style="--ind:13.3ch">лужи</p>
+<p data-ind style="--ind:22.8ch">намарав,</p>
+<p>у подворья</p>
+<p data-ind style="--ind:19.9ch">в коридоре</p>
+<div class="empty-line"></div>
+<p>люди</p>
+<p data-ind style="--ind:9.5ch">смотрят номера.</p>
+<p>Кашляя</p>
+<p data-ind style="--ind:14.2ch">в рукава,</p>
+<p>входит</p>
+<p data-ind style="--ind:12.3ch">робковат,</p>
+<p>глаза таращит.</p>
+<p>Приветствую товарища.</p>
+<p>Я</p>
+<p data-ind style="--ind:2.8ch">в языках</p>
+<p data-ind style="--ind:19.0ch">не очень натаскан —</p>
+<p>что норвежским,</p>
+<p data-ind style="--ind:30.4ch">что шведским мажь.</p>
+<p>Входит татарин:</p>
+<p data-ind style="--ind:29.4ch">«Я</p>
+<p data-ind style="--ind:34.2ch">на татарском</p>
+<p>вам</p>
+<p data-ind style="--ind:6.6ch">прочитаю</p>
+<p data-ind style="--ind:24.7ch">«Левый марш».</p>
+<p>Входит второй.</p>
+<p data-ind style="--ind:27.5ch">Косой в скуле.</p>
+<p>И говорит,</p>
+<p data-ind style="--ind:19.0ch">в карманах порыскав:</p>
+<p>«Я —</p>
+<p data-ind style="--ind:9.5ch">мариец.</p>
+<p data-ind style="--ind:23.8ch">Твой</p>
+<p data-ind style="--ind:32.3ch">«Левый»</p>
+<p>дай</p>
+<p data-ind style="--ind:6.6ch">тебе</p>
+<p data-ind style="--ind:14.2ch">прочту по-марийски».</p>
+<p>Эти вышли.</p>
+<p data-ind style="--ind:21.8ch">Шедших этих</p>
+<p>в низкой</p>
+<p data-ind style="--ind:16.1ch">двери</p>
+<p data-ind style="--ind:26.6ch">встретил третий.</p>
+<p>«Марш</p>
+<p data-ind style="--ind:13.3ch">ваш —</p>
+<p>наш марш.</p>
+<p>Я —</p>
+<p data-ind style="--ind:7.6ch">чуваш,</p>
+<p>послушай,</p>
+<p data-ind style="--ind:19.0ch">уважь.</p>
+<p>Марш</p>
+<p data-ind style="--ind:11.4ch">вашинский</p>
+<p>так по-чувашски…»</p>
+<p>Как будто</p>
+<p data-ind style="--ind:18.1ch">годы</p>
+<p data-ind style="--ind:26.6ch">взял за чуб я —</p>
+<p>– Станьте</p>
+<p data-ind style="--ind:19.0ch">и не пылите-ка! —</p>
+<p>рукою</p>
+<p data-ind style="--ind:11.4ch">своею собственной</p>
+<p data-ind style="--ind:46.5ch">щупаю</p>
+<p>бестелое слово</p>
+<p data-ind style="--ind:26.6ch">«политика».</p>
+<p>Народы,</p>
+<p data-ind style="--ind:16.1ch">жившие,</p>
+<p data-ind style="--ind:32.3ch">въямясь в нужду,</p>
+<p>притершись</p>
+<p data-ind style="--ind:22.8ch">Уралу ко льду,</p>
+<p>ворвались в дверь,</p>
+<p data-ind style="--ind:33.2ch">идя</p>
+<p data-ind style="--ind:39.9ch">на штурм,</p>
+<p>на камень,</p>
+<p data-ind style="--ind:19.0ch">на крепость культур.</p>
+<p>Крива,</p>
+<p data-ind style="--ind:12.3ch">коса</p>
+<p>стоит</p>
+<p data-ind style="--ind:10.4ch">Казань.</p>
+<p>Шумит</p>
+<p data-ind style="--ind:13.3ch">бурун:</p>
+<p>«Шурум…</p>
+<p data-ind style="--ind:19.0ch">бурум…»</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_93">
+<h3 class="p-title">Трус</h3>
+
+<p>В меру</p>
+<p data-ind style="--ind:12.3ch">и черны и русы,</p>
+<p>пряча взгляды,</p>
+<p data-ind style="--ind:16.1ch">пряча вкусы,</p>
+<p>боком,</p>
+<p data-ind style="--ind:16.1ch">тенью,</p>
+<p data-ind style="--ind:32.3ch">в стороне, —</p>
+<p>пресмыкаются трусы</p>
+<p>в славной</p>
+<p data-ind style="--ind:16.1ch">смелыми</p>
+<p data-ind style="--ind:32.3ch">стране.</p>
+<p>Каждый зав</p>
+<p data-ind style="--ind:16.1ch">для труса —</p>
+<p data-ind style="--ind:32.3ch">туз.</p>
+<p>Даже</p>
+<p data-ind style="--ind:16.1ch">от его родни</p>
+<p>опускает глазки трус</p>
+<p>и уходит</p>
+<p data-ind style="--ind:16.1ch">в воротник.</p>
+<p>Влип</p>
+<p data-ind style="--ind:9.5ch">в бумажки</p>
+<p data-ind style="--ind:28.5ch">парой глаз,</p>
+<p>ног</p>
+<p data-ind style="--ind:6.6ch">поджаты циркуля:</p>
+<p>«Схорониться б</p>
+<p data-ind style="--ind:28.5ch">за приказ…</p>
+<p>Спрятаться б</p>
+<p data-ind style="--ind:23.8ch">за циркуляр…»</p>
+<p>Не поймешь,</p>
+<p data-ind style="--ind:23.8ch">мужчина,</p>
+<p data-ind style="--ind:40.9ch">рыба ли —</p>
+<p>междометья</p>
+<p data-ind style="--ind:21.8ch">зря</p>
+<p data-ind style="--ind:27.5ch">не выпалит.</p>
+<p>Где уж</p>
+<p data-ind style="--ind:11.4ch">подпись и печать!</p>
+<div class="empty-line"></div>
+<p>«Только бы</p>
+<p data-ind style="--ind:20.9ch">меня не выбрали,</p>
+<p>только б</p>
+<p data-ind style="--ind:15.2ch">мне не отвечать…»</p>
+<p>Ухо в метр</p>
+<p>– никак не менее —</p>
+<p>за начальством</p>
+<p data-ind style="--ind:27.5ch">ходит сзади,</p>
+<p>чтоб, услышав</p>
+<p data-ind style="--ind:26.6ch">ихнье</p>
+<p data-ind style="--ind:37.0ch">мнение,</p>
+<p>завтра</p>
+<p data-ind style="--ind:11.4ch">это же сказать им.</p>
+<p>Если ж</p>
+<p data-ind style="--ind:13.3ch">старший</p>
+<p data-ind style="--ind:28.5ch">сменит мнение,</p>
+<p>он</p>
+<p data-ind style="--ind:4.8ch">усвоит</p>
+<p data-ind style="--ind:17.1ch">мненье старшино:</p>
+<p>– Мненье —</p>
+<p data-ind style="--ind:23.8ch">это не именье,</p>
+<p>потерять его</p>
+<p data-ind style="--ind:22.8ch">не страшно. —</p>
+<p>Хоть грабьте,</p>
+<p data-ind style="--ind:23.8ch">хоть режьте возле него,</p>
+<p>не будет слушать ни плач,</p>
+<p data-ind style="--ind:46.5ch">ни вой.</p>
+<p>«Наше дело</p>
+<p data-ind style="--ind:21.8ch">маленькое —</p>
+<p>я сам по себе</p>
+<p data-ind style="--ind:23.8ch">не великий немой,</p>
+<p>и рот</p>
+<p data-ind style="--ind:9.5ch">водою</p>
+<p data-ind style="--ind:20.9ch">наполнен мой,</p>
+<p>вроде</p>
+<p data-ind style="--ind:10.4ch">умывальника я».</p>
+<p>Трус</p>
+<p data-ind style="--ind:8.5ch">оброс</p>
+<p data-ind style="--ind:19.0ch">бумаг</p>
+<p data-ind style="--ind:29.4ch">корою.</p>
+<p>«Где решать?!</p>
+<p data-ind style="--ind:24.7ch">Другие пусть.</p>
+<p>Вдруг не выйдет?</p>
+<p data-ind style="--ind:31.3ch">Вдруг покроют?</p>
+<p>Вдруг</p>
+<p data-ind style="--ind:10.4ch">возьму</p>
+<p data-ind style="--ind:22.8ch">и ошибусь?»</p>
+<p>День-деньской</p>
+<p data-ind style="--ind:27.5ch">сплетает тонко</p>
+<p>узы</p>
+<p data-ind style="--ind:6.6ch">самых странных свадеб —</p>
+<p>увязать бы</p>
+<p data-ind style="--ind:19.0ch">льва с ягненком,</p>
+<p>с кошкой</p>
+<p data-ind style="--ind:17.1ch">мышь согласовать бы.</p>
+<p>Весь день</p>
+<p data-ind style="--ind:17.1ch">сердечко</p>
+<p data-ind style="--ind:33.2ch">ужас крои́т,</p>
+<p>предлогов для трепета —</p>
+<p data-ind style="--ind:44.6ch">кипа.</p>
+<p>Боится автобусов</p>
+<p data-ind style="--ind:31.3ch">и Эркаи,</p>
+<p>начальства,</p>
+<p data-ind style="--ind:20.9ch">жены</p>
+<p data-ind style="--ind:30.4ch">и гриппа.</p>
+<p>Месткома,</p>
+<p data-ind style="--ind:19.0ch">домкома,</p>
+<p data-ind style="--ind:35.1ch">просящих взаймы,</p>
+<p>кладби́ща,</p>
+<p data-ind style="--ind:19.0ch">милиции,</p>
+<p data-ind style="--ind:37.0ch">леса,</p>
+<p>собак,</p>
+<p data-ind style="--ind:11.4ch">погоды,</p>
+<p data-ind style="--ind:25.6ch">сплетен,</p>
+<p data-ind style="--ind:40.9ch">зимы</p>
+<p>и</p>
+<p data-ind style="--ind:2.8ch">показательных процессов.</p>
+<p>Подрожит</p>
+<p data-ind style="--ind:19.0ch">и ляжет житель,</p>
+<p>дрожью</p>
+<p data-ind style="--ind:14.2ch">ночь</p>
+<p data-ind style="--ind:22.8ch">корежит тело…</p>
+<p>Товарищ,</p>
+<p data-ind style="--ind:17.1ch">чего вы дрожите?</p>
+<p>В чем,</p>
+<p data-ind style="--ind:11.4ch">собственно,</p>
+<p data-ind style="--ind:33.2ch">дело?!</p>
+<p>В аквариум,</p>
+<p data-ind style="--ind:21.8ch">что ли,</p>
+<p data-ind style="--ind:34.2ch">сажать вас?</p>
+<p>Революция требует,</p>
+<p data-ind style="--ind:36.1ch">чтобы имелась</p>
+<p>смелость,</p>
+<p data-ind style="--ind:17.1ch">смелость</p>
+<p data-ind style="--ind:33.2ch">и еще раз —</p>
+<p>с-м-е-л-о-с-т-ь.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_94">
+<h3 class="p-title">Помпадур</h3>
+
+<div class="epigraph"><p>Член ЦИКа тов. Рухула Алы Оглы Ахундов ударил по лицу пассажира в вагоне-ресторане поезда Москва – Харьков за то, что пассажир отказался закрыть занавеску у окна. При составлении дознания тов. Ахундов выложил свой циковский билет.</p>
+<p class="text-author">«Правда», № 111/3943</p>
+</div>
+<p>Мне неведомо,</p>
+<p data-ind style="--ind:27.5ch">в кого я попаду,</p>
+<p>знаю только —</p>
+<p data-ind style="--ind:27.5ch">попаду в кого-то…</p>
+<p>Выдающийся</p>
+<p data-ind style="--ind:24.7ch">советский помпадур</p>
+<p>выезжает</p>
+<p data-ind style="--ind:17.1ch">отдыхать</p>
+<p data-ind style="--ind:33.2ch">на во́ды.</p>
+<p>Как шар,</p>
+<p data-ind style="--ind:16.1ch">положенный</p>
+<p data-ind style="--ind:39.9ch">в намеченную лузу,</p>
+<div class="empty-line"></div>
+<p>он</p>
+<p data-ind style="--ind:4.8ch">лысой головой</p>
+<p data-ind style="--ind:32.3ch">для поворотов —</p>
+<p data-ind style="--ind:63.6ch">туг</p>
+<p>и носит</p>
+<p data-ind style="--ind:14.2ch">синюю</p>
+<p data-ind style="--ind:27.5ch">положенную блузу,</p>
+<p>как министерский</p>
+<p data-ind style="--ind:33.2ch">раззолоченный сюртук.</p>
+<p>Победу</p>
+<p data-ind style="--ind:13.3ch">масс,</p>
+<p data-ind style="--ind:22.8ch">позволивших</p>
+<p data-ind style="--ind:47.5ch">ему</p>
+<p>надеть</p>
+<p data-ind style="--ind:12.3ch">незыблемых</p>
+<p data-ind style="--ind:35.1ch">мандатов латы,</p>
+<p>немедля</p>
+<p data-ind style="--ind:15.2ch">приписал он</p>
+<p data-ind style="--ind:38.0ch">своему уму,</p>
+<p>почел</p>
+<p data-ind style="--ind:10.4ch">пожизненной</p>
+<p data-ind style="--ind:35.1ch">наградой за таланты.</p>
+<p>Со всякой массою</p>
+<p data-ind style="--ind:33.2ch">такой</p>
+<p data-ind style="--ind:42.8ch">порвал давно.</p>
+<p>Хоть политический,</p>
+<p data-ind style="--ind:36.1ch">но капиталец —</p>
+<p data-ind style="--ind:64.6ch">нажит.</p>
+<p>И кажется ему,</p>
+<p data-ind style="--ind:26.6ch">что навсегда</p>
+<p data-ind style="--ind:49.4ch">дано</p>
+<p>ему</p>
+<p data-ind style="--ind:6.6ch">над всеми</p>
+<p data-ind style="--ind:24.7ch">«володеть и княжить».</p>
+<p>Внизу</p>
+<p data-ind style="--ind:11.4ch">какие-то</p>
+<p data-ind style="--ind:27.5ch">проходят, семеня, —</p>
+<p>его</p>
+<p data-ind style="--ind:5.7ch">не развлечешь</p>
+<p data-ind style="--ind:32.3ch">противною картиной.</p>
+<p>Как будто говорит:</p>
+<p data-ind style="--ind:34.2ch">«Не трогайте</p>
+<p data-ind style="--ind:57.9ch">меня</p>
+<p>касанием плотвы</p>
+<p data-ind style="--ind:31.3ch">густой,</p>
+<p data-ind style="--ind:43.7ch">но беспартийной».</p>
+<p>С его мандатами</p>
+<p data-ind style="--ind:30.4ch">какой,</p>
+<p data-ind style="--ind:41.8ch">скажите,</p>
+<p data-ind style="--ind:57.9ch">риск?</p>
+<p>С его знакомствами</p>
+<p data-ind style="--ind:36.1ch">ему</p>
+<p data-ind style="--ind:42.8ch">считаться не с кем.</p>
+<p>Соседу по столу,</p>
+<p data-ind style="--ind:29.4ch">напившись в дым и дрызг,</p>
+<p>орет он:</p>
+<p data-ind style="--ind:14.2ch">«Гражданин,</p>
+<p data-ind style="--ind:37.0ch">задернуть занавеску!»</p>
+<p>Взбодрен заручками</p>
+<p data-ind style="--ind:37.0ch">из ЦИКа и из СТО,</p>
+<p>помешкавшего</p>
+<p data-ind style="--ind:27.5ch">награждает оплеухой,</p>
+<p>и собеседник</p>
+<p data-ind style="--ind:24.7ch">сверзился под стол,</p>
+<p>придерживая</p>
+<p data-ind style="--ind:23.8ch">окровавленное ухо.</p>
+<p>Расселся,</p>
+<p data-ind style="--ind:17.1ch">хоть на лбу</p>
+<p data-ind style="--ind:37.0ch">теши дубовый кол, —</p>
+<p>чего, мол,</p>
+<p data-ind style="--ind:18.1ch">буду объясняться зря я?!</p>
+<p>Величественно</p>
+<p data-ind style="--ind:27.5ch">положил</p>
+<p data-ind style="--ind:43.7ch">мандат на протокол:</p>
+<p>«Прочесть</p>
+<p data-ind style="--ind:19.0ch">и расходиться, козыряя!»</p>
+<p>Но что случилось?</p>
+<p data-ind style="--ind:33.2ch">Не берут под козырек?</p>
+<p>Сановник</p>
+<p data-ind style="--ind:19.0ch">под значком</p>
+<p data-ind style="--ind:41.8ch">топырит</p>
+<p data-ind style="--ind:57.0ch">грудью</p>
+<p data-ind style="--ind:69.3ch">платье.</p>
+<p>Не пыжьтесь, помпадур!</p>
+<p data-ind style="--ind:44.6ch">Другой зарок</p>
+<p>дала</p>
+<p data-ind style="--ind:7.6ch">великая</p>
+<p data-ind style="--ind:21.8ch">негнущаяся партия.</p>
+<p>Метлою лозунгов</p>
+<p data-ind style="--ind:32.3ch">звенит железо фраз,</p>
+<p>метлою бурь</p>
+<p data-ind style="--ind:22.8ch">по дуракам подуло.</p>
+<p>– Товарищи,</p>
+<p data-ind style="--ind:23.8ch">подымем ярость масс</p>
+<p>за партию,</p>
+<p data-ind style="--ind:19.0ch">за коммунизм,</p>
+<p data-ind style="--ind:45.6ch">на помпадуров! —</p>
+<p>Неизвестно мне,</p>
+<p data-ind style="--ind:30.4ch">в кого я попаду,</p>
+<p>но уверен —</p>
+<p data-ind style="--ind:21.8ch">попаду в кого-то…</p>
+<p>Выдающийся</p>
+<p data-ind style="--ind:24.7ch">советский помпадур</p>
+<p>ехал</p>
+<p data-ind style="--ind:7.6ch">отдыхать на во́ды.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_95">
+<h3 class="p-title">Стих<br/>           не про дрянь,<br/>                                          а про дрянцо<br/>Дрянцо<br/>                 хлещите<br/>                                     рифм концом</h3>
+
+<p>Всем известно,</p>
+<p data-ind style="--ind:27.5ch">что мною</p>
+<p data-ind style="--ind:45.6ch">дрянь</p>
+<div class="empty-line"></div>
+<p>воспета</p>
+<p data-ind style="--ind:14.2ch">молодостью ранней.</p>
+<p>Но дрянь не переводится.</p>
+<p data-ind style="--ind:46.5ch">Новый грянь</p>
+<p>стих</p>
+<p data-ind style="--ind:7.6ch">о новой дряни.</p>
+<p>Лезет</p>
+<p data-ind style="--ind:10.4ch">бытище</p>
+<p data-ind style="--ind:24.7ch">в щели во все.</p>
+<p>Подновили житьишко,</p>
+<p data-ind style="--ind:41.8ch">предназначенное на слом,</p>
+<p>человек</p>
+<p data-ind style="--ind:14.2ch">сегодня</p>
+<p data-ind style="--ind:28.5ch">приспособился и осел,</p>
+<p>странной разновидностью —</p>
+<p data-ind style="--ind:53.2ch">сидящим ослом.</p>
+<p>Теперь —</p>
+<p data-ind style="--ind:17.1ch">затишье.</p>
+<p data-ind style="--ind:33.2ch">Теперь не наро́дится</p>
+<p>дрянь</p>
+<p data-ind style="--ind:10.4ch">с настоящим</p>
+<p data-ind style="--ind:34.2ch">характерным лицом.</p>
+<p>Теперь</p>
+<p data-ind style="--ind:12.3ch">пошло</p>
+<p data-ind style="--ind:24.7ch">с измельчанием народца</p>
+<p>пошлое,</p>
+<p data-ind style="--ind:15.2ch">маленькое,</p>
+<p data-ind style="--ind:35.1ch">мелкое дрянцо.</p>
+<p>Пережил революцию,</p>
+<p data-ind style="--ind:39.9ch">до нэпа до́жил</p>
+<p>и дальше</p>
+<p data-ind style="--ind:16.1ch">приспособится,</p>
+<p data-ind style="--ind:44.6ch">хитер на уловки…</p>
+<p>Очевидно —</p>
+<p data-ind style="--ind:22.8ch">недаром тоже</p>
+<p>и у булавок</p>
+<p data-ind style="--ind:20.9ch">бывают головки.</p>
+<p>Где-то</p>
+<p data-ind style="--ind:11.4ch">пули</p>
+<p data-ind style="--ind:19.9ch">рвут</p>
+<p data-ind style="--ind:27.5ch">знамённый шелк,</p>
+<p>и нищий</p>
+<p data-ind style="--ind:16.1ch">Китай</p>
+<p data-ind style="--ind:27.5ch">встает, негодуя,</p>
+<p>а ему —</p>
+<p data-ind style="--ind:14.2ch">наплевать.</p>
+<p data-ind style="--ind:33.2ch">Ему хорошо:</p>
+<p>тепло</p>
+<p data-ind style="--ind:10.4ch">и не дует.</p>
+<p>Тихо, тихо</p>
+<p data-ind style="--ind:19.0ch">стираются грани,</p>
+<p>отделяющие</p>
+<p data-ind style="--ind:22.8ch">обывателя от дряни.</p>
+<p>Давно</p>
+<p data-ind style="--ind:11.4ch">канареек</p>
+<p data-ind style="--ind:27.5ch">выкинул вон,</p>
+<p>нечего</p>
+<p data-ind style="--ind:12.3ch">на птицу тратиться.</p>
+<p>С индустриализации</p>
+<p data-ind style="--ind:38.0ch">завел граммофон</p>
+<p>да канареечные</p>
+<p data-ind style="--ind:28.5ch">абажуры и платьица.</p>
+<p>Устроил</p>
+<p data-ind style="--ind:15.2ch">уютную</p>
+<p data-ind style="--ind:28.5ch">постельную нишку.</p>
+<p>Его</p>
+<p data-ind style="--ind:6.6ch">некультурной</p>
+<p data-ind style="--ind:32.3ch">ругать ли гадиною?!</p>
+<p>Берет</p>
+<p data-ind style="--ind:10.4ch">и с удовольствием</p>
+<p data-ind style="--ind:43.7ch">перелистывает книжку,</p>
+<p>интереснейшую книжку —</p>
+<p data-ind style="--ind:49.4ch">сберегательную.</p>
+<p>Будучи</p>
+<p data-ind style="--ind:13.3ch">очень</p>
+<p data-ind style="--ind:23.8ch">в семействе добрым,</p>
+<p>так</p>
+<p data-ind style="--ind:5.7ch">рассуждает</p>
+<p data-ind style="--ind:25.6ch">лапчатый гусь:</p>
+<p>«Боже</p>
+<p data-ind style="--ind:11.4ch">меня упаси от допра,</p>
+<div class="empty-line"></div>
+<p>а от Мопра —</p>
+<p data-ind style="--ind:24.7ch">и сам упасусь».</p>
+<p>Об этот</p>
+<p data-ind style="--ind:14.2ch">быт,</p>
+<p data-ind style="--ind:21.8ch">распухший и сальный,</p>
+<p>долго</p>
+<p data-ind style="--ind:10.4ch">поэтам</p>
+<p data-ind style="--ind:23.8ch">язык оббивать ли?!</p>
+<p>Изобретатель,</p>
+<p data-ind style="--ind:25.6ch">даешь</p>
+<p data-ind style="--ind:37.0ch">порошок универсальный,</p>
+<p>сразу</p>
+<p data-ind style="--ind:9.5ch">убивающий</p>
+<p data-ind style="--ind:31.3ch">клопов и обывателей.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_96">
+<h3 class="p-title">Крым</h3>
+
+<p>И глупо звать его</p>
+<p data-ind style="--ind:31.3ch">«Красная Ницца»,</p>
+<p>и скушно</p>
+<p data-ind style="--ind:17.1ch">звать</p>
+<p data-ind style="--ind:26.6ch">«Всесоюзная здравница».</p>
+<p>Нашему</p>
+<p data-ind style="--ind:15.2ch">Крыму</p>
+<p data-ind style="--ind:28.5ch">с чем сравниться?</p>
+<p>Не́ с чем</p>
+<p data-ind style="--ind:16.1ch">нашему</p>
+<p data-ind style="--ind:30.4ch">Крыму</p>
+<p data-ind style="--ind:42.8ch">сравниваться!</p>
+<p>Надо ль,</p>
+<p data-ind style="--ind:16.1ch">не надо ль,</p>
+<p data-ind style="--ind:36.1ch">цветов наряды —</p>
+<p>лозою</p>
+<p data-ind style="--ind:11.4ch">шесточек задран.</p>
+<p>Вином</p>
+<p data-ind style="--ind:12.3ch">и цветами</p>
+<p data-ind style="--ind:30.4ch">пьянит Ореанда,</p>
+<div class="empty-line"></div>
+<p>в цветах</p>
+<p data-ind style="--ind:15.2ch">и в вине —</p>
+<p data-ind style="--ind:34.2ch">Массандра.</p>
+<p>Воздух —</p>
+<p data-ind style="--ind:17.1ch">желт.</p>
+<p data-ind style="--ind:26.6ch">Песок —</p>
+<p data-ind style="--ind:42.8ch">желт.</p>
+<p>Сравнишь —</p>
+<p data-ind style="--ind:23.8ch">получится ложь ведь!</p>
+<p>Солнце</p>
+<p data-ind style="--ind:14.2ch">шпарит.</p>
+<p data-ind style="--ind:28.5ch">Солнце —</p>
+<p data-ind style="--ind:47.5ch">жжет.</p>
+<p>Как лошадь.</p>
+<p>Цветы</p>
+<p data-ind style="--ind:11.4ch">природа</p>
+<p data-ind style="--ind:26.6ch">растрачивает, соря —</p>
+<p>для солнца</p>
+<p data-ind style="--ind:19.9ch">светлоголового.</p>
+<p>И все это</p>
+<p data-ind style="--ind:17.1ch">наслаждало</p>
+<p data-ind style="--ind:38.0ch">одного царя!</p>
+<p>Смешно —</p>
+<p data-ind style="--ind:20.9ch">честное слово!</p>
+<p>А теперь</p>
+<p data-ind style="--ind:16.1ch">играет</p>
+<p data-ind style="--ind:28.5ch">меж цветочных ливней</p>
+<p>ветер,</p>
+<p data-ind style="--ind:10.4ch">пламя флажков теребя.</p>
+<p>Стоят санатории</p>
+<p data-ind style="--ind:31.3ch">разных именей:</p>
+<p>Ленина,</p>
+<p data-ind style="--ind:15.2ch">Дзержинского,</p>
+<p data-ind style="--ind:42.8ch">Десятого Октября.</p>
+<p>Братва —</p>
+<p data-ind style="--ind:17.1ch">рада,</p>
+<p>надела трусики.</p>
+<p>Уже</p>
+<p data-ind style="--ind:7.6ch">винограды</p>
+<p>закручивают усики.</p>
+<p>Рад</p>
+<p data-ind style="--ind:6.6ch">город.</p>
+<p>При этаком росте</p>
+<p>с гор</p>
+<p data-ind style="--ind:8.5ch">скоро</p>
+<p>навезут грозди.</p>
+<p>Посмотрите</p>
+<p data-ind style="--ind:21.8ch">под тень аллей,</p>
+<p>что ни парк —</p>
+<p data-ind style="--ind:25.6ch">народом полон.</p>
+<p>Санаторники</p>
+<p data-ind style="--ind:24.7ch">занимаются</p>
+<p data-ind style="--ind:46.5ch">«волей»,</p>
+<p>или</p>
+<p data-ind style="--ind:6.6ch">попросту</p>
+<p data-ind style="--ind:23.8ch">«валяй болом».</p>
+<p>Винтовка</p>
+<p data-ind style="--ind:18.1ch">мишень</p>
+<p data-ind style="--ind:32.3ch">на полене долбит,</p>
+<p>учатся</p>
+<p data-ind style="--ind:11.4ch">бить Чемберлена.</p>
+<p>Целься лучше:</p>
+<p data-ind style="--ind:26.6ch">у лордов</p>
+<p data-ind style="--ind:41.8ch">лбы</p>
+<p>тверже,</p>
+<p data-ind style="--ind:13.3ch">чем полено.</p>
+<p>Третьи</p>
+<p data-ind style="--ind:12.3ch">на пляжах</p>
+<p data-ind style="--ind:31.3ch">себя расположили,</p>
+<p>нагоняют</p>
+<p data-ind style="--ind:17.1ch">на брюхо</p>
+<p data-ind style="--ind:33.2ch">бронзу.</p>
+<p>Четвертые</p>
+<p data-ind style="--ind:19.0ch">дуют кефир</p>
+<p data-ind style="--ind:39.9ch">или</p>
+<p>нюхают</p>
+<p data-ind style="--ind:14.2ch">разную розу.</p>
+<p>Рвало</p>
+<p data-ind style="--ind:10.4ch">здесь</p>
+<p data-ind style="--ind:20.9ch">землетрясение</p>
+<p data-ind style="--ind:48.4ch">дороги петли,</p>
+<p>сакли</p>
+<p data-ind style="--ind:10.4ch">расшатало,</p>
+<p data-ind style="--ind:30.4ch">ухватив за край,</p>
+<p>развезувился</p>
+<p data-ind style="--ind:23.8ch">старик Ай-Петри.</p>
+<p>Ай, Петри!</p>
+<p data-ind style="--ind:19.9ch">А-я-я-я-яй!</p>
+<p>Но пока</p>
+<p data-ind style="--ind:15.2ch">выписываю</p>
+<p data-ind style="--ind:37.0ch">эти стихи я,</p>
+<p>подрезая</p>
+<p data-ind style="--ind:16.1ch">ураганам</p>
+<p data-ind style="--ind:32.3ch">корни,</p>
+<p>рабочий Крыма</p>
+<p data-ind style="--ind:29.4ch">надевает стихиям</p>
+<p>железобетонный намордник.</p>
+<blockquote class="cite"><p class="text-author"><em>25 июля 1928 г., Алупка</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_97">
+<h3 class="p-title">Евпатория</h3>
+
+<p>Чуть вздыхает волна,</p>
+<p data-ind style="--ind:38.0ch">и, вторя ей,</p>
+<p>ветерок</p>
+<p data-ind style="--ind:14.2ch">над Евпаторией.</p>
+<p>Ветерки эти самые</p>
+<p data-ind style="--ind:34.2ch">рыскают,</p>
+<p>гладят</p>
+<p data-ind style="--ind:11.4ch">щеку евпаторийскую.</p>
+<p>Ляжем</p>
+<p data-ind style="--ind:12.3ch">пляжем</p>
+<p data-ind style="--ind:26.6ch">в песочке рыться мы</p>
+<p>бронзовыми</p>
+<p data-ind style="--ind:21.8ch">евпаторийцами.</p>
+<p>Скрип уключин,</p>
+<p data-ind style="--ind:30.4ch">всплески</p>
+<p data-ind style="--ind:46.5ch">и крики —</p>
+<p>развлекаются</p>
+<p data-ind style="--ind:24.7ch">евпаторийки.</p>
+<p>В дым черны,</p>
+<p data-ind style="--ind:24.7ch">в тюбетейках ярких</p>
+<p>караимы</p>
+<p data-ind style="--ind:16.1ch">евпаторьяки.</p>
+<p>И, сравнясь,</p>
+<p data-ind style="--ind:22.8ch">загорают рьяней</p>
+<p>москвичи —</p>
+<p data-ind style="--ind:21.8ch">евпаторьяне.</p>
+<p>Всюду розы</p>
+<p data-ind style="--ind:21.8ch">на ножках тонких.</p>
+<p>Радуются</p>
+<p data-ind style="--ind:17.1ch">евпаторёнки.</p>
+<p>Все болезни</p>
+<p data-ind style="--ind:22.8ch">выжмут</p>
+<p data-ind style="--ind:37.0ch">горячие</p>
+<p>грязи</p>
+<p data-ind style="--ind:10.4ch">евпаторячьи.</p>
+<p>Пуд за лето</p>
+<p data-ind style="--ind:20.9ch">с любого толстого</p>
+<p>соскребет</p>
+<p data-ind style="--ind:18.1ch">евпаторство.</p>
+<p>Очень жаль мне</p>
+<p data-ind style="--ind:29.4ch">тех,</p>
+<p data-ind style="--ind:36.1ch">которые</p>
+<p>не бывали</p>
+<p data-ind style="--ind:19.0ch">в Евпатории.</p>
+<blockquote class="cite"><p class="text-author"><em>Евпатория 3 августа 1928 г.</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_98">
+<h3 class="p-title">Земля наша обильна</h3>
+
+<p>Я езжу</p>
+<p data-ind style="--ind:12.3ch">по южному</p>
+<p data-ind style="--ind:33.2ch">берегу Крыма, —</p>
+<p>не Крым,</p>
+<p data-ind style="--ind:17.1ch">а копия</p>
+<p data-ind style="--ind:31.3ch">древнего рая!</p>
+<p>Какая фауна,</p>
+<p data-ind style="--ind:23.8ch">флора</p>
+<p data-ind style="--ind:35.1ch">и климат!</p>
+<p>Пою,</p>
+<p data-ind style="--ind:9.5ch">восторгаясь</p>
+<p data-ind style="--ind:31.3ch">и озирая.</p>
+<p>Огромное</p>
+<p data-ind style="--ind:18.1ch">синее</p>
+<p data-ind style="--ind:28.5ch">Черное море.</p>
+<p>Часы</p>
+<p data-ind style="--ind:9.5ch">и дни</p>
+<p data-ind style="--ind:19.9ch">берегами едем,</p>
+<p>слезай,</p>
+<p data-ind style="--ind:12.3ch">освежайся,</p>
+<p data-ind style="--ind:32.3ch">ездой умо́рен.</p>
+<p>Простите, товарищ,</p>
+<p data-ind style="--ind:36.1ch">купаться негде.</p>
+<p>Окурки</p>
+<p data-ind style="--ind:14.2ch">с бутылками</p>
+<p data-ind style="--ind:37.0ch">градом упали —</p>
+<p>здесь</p>
+<p data-ind style="--ind:9.5ch">даже</p>
+<p data-ind style="--ind:18.1ch">корове</p>
+<p data-ind style="--ind:30.4ch">лежать не годится,</p>
+<p>а сядешь в кабинку —</p>
+<p data-ind style="--ind:39.9ch">тебе</p>
+<p data-ind style="--ind:47.5ch">из купален</p>
+<p>вопьется</p>
+<p data-ind style="--ind:16.1ch">заноза-змея</p>
+<p data-ind style="--ind:38.0ch">в ягодицу.</p>
+<p>Огромны</p>
+<p data-ind style="--ind:17.1ch">сады</p>
+<p data-ind style="--ind:25.6ch">в раю симферопольском, —</p>
+<p>пудами</p>
+<p data-ind style="--ind:13.3ch">плодов</p>
+<p data-ind style="--ind:26.6ch">обвисают к лету.</p>
+<p>Иду</p>
+<p data-ind style="--ind:7.6ch">по ларькам</p>
+<p data-ind style="--ind:28.5ch">Евпатории</p>
+<p data-ind style="--ind:48.4ch">обыском, —</p>
+<div class="empty-line"></div>
+<p>хоть четверть персика! —</p>
+<p data-ind style="--ind:45.6ch">Персиков нету.</p>
+<p>Побегал,</p>
+<p data-ind style="--ind:17.1ch">хоть версты</p>
+<p data-ind style="--ind:38.9ch">меряй на счетчике!</p>
+<p>А персик</p>
+<p data-ind style="--ind:17.1ch">мой</p>
+<p data-ind style="--ind:24.7ch">на базаре и во́ поле,</p>
+<p>слезой</p>
+<p data-ind style="--ind:12.3ch">обливая</p>
+<p data-ind style="--ind:27.5ch">пушистые щечки,</p>
+<p>за час езды</p>
+<p data-ind style="--ind:19.9ch">гниет в Симферополе.</p>
+<p>Громада</p>
+<p data-ind style="--ind:15.2ch">дворцов</p>
+<p data-ind style="--ind:30.4ch">отдыхающим нравится.</p>
+<p>Прилег</p>
+<p data-ind style="--ind:13.3ch">и вскочил от кусачей тоски ты,</p>
+<p>и крик</p>
+<p data-ind style="--ind:12.3ch">содрогает</p>
+<p data-ind style="--ind:30.4ch">спокойствие здравницы:</p>
+<p>– Спасите,</p>
+<p data-ind style="--ind:19.9ch">на помощь,</p>
+<p data-ind style="--ind:40.9ch">съели москиты! —</p>
+<p>Но вас</p>
+<p data-ind style="--ind:12.3ch">успокоят</p>
+<p data-ind style="--ind:28.5ch">разумностью критики,</p>
+<p>тревожа</p>
+<p data-ind style="--ind:15.2ch">свечой</p>
+<p data-ind style="--ind:27.5ch">паутину и пыль:</p>
+<p>«Какие же ж</p>
+<p data-ind style="--ind:22.8ch">это,</p>
+<p data-ind style="--ind:29.4ch">товарищ,</p>
+<p data-ind style="--ind:45.6ch">москитики,</p>
+<p>они же ж,</p>
+<p data-ind style="--ind:17.1ch">товарищ,</p>
+<p data-ind style="--ind:33.2ch">просто клопы!»</p>
+<p>В душе</p>
+<p data-ind style="--ind:12.3ch">сомнений</p>
+<p data-ind style="--ind:30.4ch">переполох.</p>
+<div class="empty-line"></div>
+<p>Контрасты —</p>
+<p data-ind style="--ind:24.7ch">черт задери их!</p>
+<p>Страна абрикосов,</p>
+<p data-ind style="--ind:33.2ch">дюшесов</p>
+<p data-ind style="--ind:49.4ch">и блох,</p>
+<p>здоровья</p>
+<p data-ind style="--ind:16.1ch">и</p>
+<p data-ind style="--ind:19.0ch">дизентерии.</p>
+<p>Республику</p>
+<p data-ind style="--ind:20.9ch">нашу</p>
+<p data-ind style="--ind:30.4ch">не спрятать под ноготь,</p>
+<p>шестая</p>
+<p data-ind style="--ind:13.3ch">мира</p>
+<p data-ind style="--ind:22.8ch">покроется ею.</p>
+<p>О,</p>
+<p data-ind style="--ind:4.8ch">до чего же</p>
+<p data-ind style="--ind:23.8ch">всего у нас много</p>
+<p>и до чего же ж</p>
+<p data-ind style="--ind:25.6ch">мало умеют!</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_99">
+<h3 class="p-title">Халтурщик</h3>
+
+<p>«Пролетарий</p>
+<p data-ind style="--ind:23.8ch">туп жестоко —</p>
+<p>дуб</p>
+<p data-ind style="--ind:5.7ch">дремучий</p>
+<p data-ind style="--ind:23.8ch">в блузной сини!</p>
+<p>Он в искусстве</p>
+<p data-ind style="--ind:26.6ch">смыслит столько ж,</p>
+<p>сколько</p>
+<p data-ind style="--ind:15.2ch">свиньи в апельсине.</p>
+<p>Мужики —</p>
+<p data-ind style="--ind:19.9ch">большие дети.</p>
+<p>Крестиянин</p>
+<p data-ind style="--ind:21.8ch">туп, как сука.</p>
+<p>С ним</p>
+<p data-ind style="--ind:11.4ch">до совершеннолетия</p>
+<div class="empty-line"></div>
+<p>можно</p>
+<p data-ind style="--ind:12.3ch">только что</p>
+<p data-ind style="--ind:32.3ch">сюсюкать».</p>
+<p>В этом духе</p>
+<p data-ind style="--ind:20.9ch">порешив,</p>
+<p>шевелюры</p>
+<p data-ind style="--ind:19.0ch">взбивши кущи,</p>
+<p>нагоняет</p>
+<p data-ind style="--ind:17.1ch">барыши</p>
+<p>всесоюзный</p>
+<p data-ind style="--ind:22.8ch">маг-халтурщик.</p>
+<p>Рыбьим фальцетом</p>
+<p data-ind style="--ind:35.1ch">бездарно оря,</p>
+<p>он</p>
+<p data-ind style="--ind:4.8ch">из опер покрикивает,</p>
+<p>он</p>
+<p data-ind style="--ind:4.8ch">переделывает</p>
+<p data-ind style="--ind:29.4ch">«Жизнь за царя»</p>
+<p>в «Жизнь</p>
+<p data-ind style="--ind:17.1ch">за товарища Рыкова».</p>
+<p>Он</p>
+<p data-ind style="--ind:5.7ch">берет</p>
+<p data-ind style="--ind:15.2ch">былую оду,</p>
+<p>славящую</p>
+<p data-ind style="--ind:18.1ch">царский шелк,</p>
+<p>«оду»</p>
+<p data-ind style="--ind:9.5ch">перешьет в «свободу»</p>
+<p>и продаст,</p>
+<p data-ind style="--ind:18.1ch">как рев-стишок.</p>
+<p>Жанр</p>
+<p data-ind style="--ind:10.4ch">намажет</p>
+<p data-ind style="--ind:25.6ch">кистью тучной,</p>
+<p>но, узря,</p>
+<p data-ind style="--ind:16.1ch">что спроса нету,</p>
+<p>жанр изрежет</p>
+<p data-ind style="--ind:24.7ch">и поштучно</p>
+<p>разбазарит</p>
+<p data-ind style="--ind:19.9ch">по портрету.</p>
+<div class="empty-line"></div>
+<p>Вылепит</p>
+<p data-ind style="--ind:16.1ch">Лассаля</p>
+<p data-ind style="--ind:30.4ch">ихняя порода;</p>
+<p>если же</p>
+<p data-ind style="--ind:14.2ch">никто</p>
+<p data-ind style="--ind:25.6ch">не купит ужас глиняный —</p>
+<p>прискульптурив</p>
+<p data-ind style="--ind:29.4ch">бороду на подбородок,</p>
+<p>из Лассаля</p>
+<p data-ind style="--ind:19.9ch">сделает Калинина.</p>
+<p>Близок</p>
+<p data-ind style="--ind:13.3ch">юбилейный риф,</p>
+<p>на заказы</p>
+<p data-ind style="--ind:17.1ch">вновь добры,</p>
+<p>помешают волоса ли?</p>
+<p>Год в Калининых побыв,</p>
+<p>бодро</p>
+<p data-ind style="--ind:10.4ch">бороду побрив,</p>
+<p>снова</p>
+<p data-ind style="--ind:10.4ch">бюст</p>
+<p data-ind style="--ind:19.0ch">пошел в Лассали.</p>
+<p>Вновь</p>
+<p data-ind style="--ind:11.4ch">Лассаль</p>
+<p data-ind style="--ind:25.6ch">стоит в продаже,</p>
+<p>омоложенный проворно,</p>
+<p>вызывая</p>
+<p data-ind style="--ind:15.2ch">зависть</p>
+<p data-ind style="--ind:28.5ch">даже</p>
+<p>у профессора Воронова.</p>
+<p>По наркомам</p>
+<p data-ind style="--ind:24.7ch">с кистью лазя,</p>
+<p>день-деньской</p>
+<p data-ind style="--ind:26.6ch">заказов ждя,</p>
+<p>укрепил</p>
+<p data-ind style="--ind:15.2ch">проныра</p>
+<p data-ind style="--ind:31.3ch">связи</p>
+<p>в канцеляриях вождя.</p>
+<p>Сила знакомства!</p>
+<p data-ind style="--ind:31.3ch">Сила родни!</p>
+<p>Сила</p>
+<p data-ind style="--ind:9.5ch">привычек и давности!</p>
+<p>Только попробуй</p>
+<p data-ind style="--ind:31.3ch">да сковырни</p>
+<p>этот</p>
+<p data-ind style="--ind:7.6ch">нарост бездарностей!</p>
+<p>По всем известной вероятности —</p>
+<p>не оберешься</p>
+<p data-ind style="--ind:24.7ch">неприятностей.</p>
+<p>Рабочий,</p>
+<p data-ind style="--ind:16.1ch">крестьянин,</p>
+<p data-ind style="--ind:38.0ch">швабру возьми,</p>
+<p>метущую чисто</p>
+<p data-ind style="--ind:27.5ch">и густо,</p>
+<p>и, месяц</p>
+<p data-ind style="--ind:16.1ch">метя</p>
+<p data-ind style="--ind:24.7ch">часов по восьми,</p>
+<p>смети</p>
+<p data-ind style="--ind:10.4ch">халтуру</p>
+<p data-ind style="--ind:24.7ch">с искусства.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_100">
+<h3 class="p-title">Секрет молодости</h3>
+
+<p>Нет,</p>
+<p data-ind style="--ind:7.6ch">не те «молодежь»,</p>
+<p>кто, забившись</p>
+<p data-ind style="--ind:28.5ch">в лужайку да в лодку,</p>
+<p>начинает</p>
+<p data-ind style="--ind:16.1ch">под визг и галдеж</p>
+<p>прополаскивать</p>
+<p data-ind style="--ind:29.4ch">водкой</p>
+<p data-ind style="--ind:41.8ch">глотку.</p>
+<p>Нет,</p>
+<p data-ind style="--ind:7.6ch">не те «молодежь»,</p>
+<p>кто весной</p>
+<p data-ind style="--ind:19.9ch">ночами хорошими,</p>
+<p>раскривлявшись</p>
+<p data-ind style="--ind:30.4ch">модой одeж,</p>
+<div class="empty-line"></div>
+<p>подметают</p>
+<p data-ind style="--ind:19.9ch">бульвары</p>
+<p data-ind style="--ind:37.0ch">клешами.</p>
+<p>Нет,</p>
+<p data-ind style="--ind:7.6ch">не те «молодежь»,</p>
+<p>кто восхода</p>
+<p data-ind style="--ind:20.9ch">жизни зарево,</p>
+<p>услыхав в крови</p>
+<p data-ind style="--ind:29.4ch">зудеж,</p>
+<p>на романы</p>
+<p data-ind style="--ind:19.9ch">разбазаривает.</p>
+<p>Разве</p>
+<p data-ind style="--ind:10.4ch">это молодость?</p>
+<p data-ind style="--ind:37.0ch">Нет!</p>
+<p>Мало</p>
+<p data-ind style="--ind:10.4ch">быть</p>
+<p data-ind style="--ind:19.0ch">восемнадцати лет.</p>
+<p>Молодые —</p>
+<p data-ind style="--ind:21.8ch">это те,</p>
+<p>кто бойцовым</p>
+<p data-ind style="--ind:25.6ch">рядам поределым</p>
+<p>скажет</p>
+<p data-ind style="--ind:12.3ch">именем</p>
+<p data-ind style="--ind:26.6ch">всех детей:</p>
+<p>«Мы</p>
+<p data-ind style="--ind:8.5ch">земную жизнь переделаем!»</p>
+<p>Молодежь —</p>
+<p data-ind style="--ind:22.8ch">это имя —</p>
+<p data-ind style="--ind:40.9ch">дар</p>
+<p>тем,</p>
+<p data-ind style="--ind:7.6ch">кто влит в боевой КИМ,</p>
+<p>тем,</p>
+<p data-ind style="--ind:7.6ch">кто бьется,</p>
+<p data-ind style="--ind:27.5ch">чтоб дни труда</p>
+<p>были радостны</p>
+<p data-ind style="--ind:27.5ch">и легки!</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_101">
+<h3 class="p-title">Столп</h3>
+
+<p>Товарищ Попов</p>
+<p data-ind style="--ind:29.4ch">чуть-чуть не от плуга.</p>
+<p>Чуть</p>
+<p data-ind style="--ind:8.5ch">не от станка</p>
+<p data-ind style="--ind:31.3ch">и сохи.</p>
+<p>Он —</p>
+<p data-ind style="--ind:10.4ch">даже партиец,</p>
+<p data-ind style="--ind:36.1ch">но он</p>
+<p data-ind style="--ind:46.5ch">перепуган,</p>
+<p>брюзжит</p>
+<p data-ind style="--ind:16.1ch">баритоном сухим:</p>
+<p>«Раскроешь газетину —</p>
+<p data-ind style="--ind:42.8ch">в критике вся, —</p>
+<p>любая</p>
+<p data-ind style="--ind:11.4ch">колеблется</p>
+<p data-ind style="--ind:31.3ch">глыба.</p>
+<p>Кроют.</p>
+<p data-ind style="--ind:13.3ch">Кого?</p>
+<p data-ind style="--ind:24.7ch">Аж волосья́</p>
+<p>встают</p>
+<p data-ind style="--ind:12.3ch">от фамилий</p>
+<p data-ind style="--ind:34.2ch">дыбом.</p>
+<p>Ведь это —</p>
+<p data-ind style="--ind:19.9ch">подрыв,</p>
+<p data-ind style="--ind:34.2ch">подкоп ведь это…</p>
+<p>Критику</p>
+<p data-ind style="--ind:16.1ch">осторожненько</p>
+<p data-ind style="--ind:44.6ch">до́лжно вести.</p>
+<p>А эти —</p>
+<p data-ind style="--ind:14.2ch">критикуют,</p>
+<p data-ind style="--ind:35.1ch">не щадя авторитета,</p>
+<p>ни чина,</p>
+<p data-ind style="--ind:15.2ch">ни стажа,</p>
+<p data-ind style="--ind:32.3ch">ни должности.</p>
+<p>Критика</p>
+<p data-ind style="--ind:16.1ch">снизу —</p>
+<p data-ind style="--ind:31.3ch">это яд.</p>
+<p>Сверху —</p>
+<p data-ind style="--ind:18.1ch">вот это лекарство!</p>
+<p>Ну, можно ль</p>
+<p data-ind style="--ind:24.7ch">позволить</p>
+<p data-ind style="--ind:42.8ch">низам,</p>
+<p data-ind style="--ind:54.1ch">подряд,</p>
+<p>всем! —</p>
+<p data-ind style="--ind:14.2ch">заниматься критиканством?!</p>
+<p>О мерзостях</p>
+<p data-ind style="--ind:22.8ch">наших</p>
+<p data-ind style="--ind:35.1ch">трубим и поем.</p>
+<p>Иди</p>
+<p data-ind style="--ind:7.6ch">и в газетах срамись я!</p>
+<p>Ну, я ошибся…</p>
+<p data-ind style="--ind:27.5ch">Так в тресте ж,</p>
+<p data-ind style="--ind:54.1ch">в моем,</p>
+<p>имеется</p>
+<p data-ind style="--ind:14.2ch">ревизионная комиссия.</p>
+<p>Ведь можно ж,</p>
+<p data-ind style="--ind:26.6ch">не задевая столпов,</p>
+<p>в кругу</p>
+<p data-ind style="--ind:13.3ch">своих,</p>
+<p data-ind style="--ind:23.8ch">братишек, —</p>
+<p>вызвать,</p>
+<p data-ind style="--ind:15.2ch">сказать:</p>
+<p>– Товарищ Попов,</p>
+<p>орудуй…</p>
+<p data-ind style="--ind:16.1ch">тово…</p>
+<p data-ind style="--ind:27.5ch">потише… —</p>
+<p>Пристали</p>
+<p data-ind style="--ind:18.1ch">до тошноты,</p>
+<p data-ind style="--ind:40.9ch">до рвот…</p>
+<p>Обмазывают</p>
+<p data-ind style="--ind:22.8ch">кистью густою.</p>
+<p>Товарищи,</p>
+<p data-ind style="--ind:19.0ch">ведь это же ж</p>
+<p data-ind style="--ind:43.7ch">подорвет</p>
+<p>государственные устои!</p>
+<p>Кого критикуют? —</p>
+<p data-ind style="--ind:36.1ch">вопит, возомня,</p>
+<p>аж голос</p>
+<p data-ind style="--ind:15.2ch">визжит</p>
+<p data-ind style="--ind:28.5ch">тенорком. —</p>
+<p>Вчера —</p>
+<p data-ind style="--ind:15.2ch">Иванова,</p>
+<p data-ind style="--ind:31.3ch">сегодня —</p>
+<p data-ind style="--ind:50.3ch">меня,</p>
+<p>а завтра —</p>
+<p data-ind style="--ind:18.1ch">Совнарком!»</p>
+<p>Товарищ Попов,</p>
+<p data-ind style="--ind:30.4ch">оставьте скулеж.</p>
+<p>Болтовня о подрывах —</p>
+<p data-ind style="--ind:43.7ch">ложь!</p>
+<p>Мы всех зовем,</p>
+<p data-ind style="--ind:27.5ch">чтоб в лоб,</p>
+<p data-ind style="--ind:46.5ch">а не пятясь,</p>
+<p>критика</p>
+<p data-ind style="--ind:15.2ch">дрянь</p>
+<p data-ind style="--ind:25.6ch">косила.</p>
+<p>И это</p>
+<p data-ind style="--ind:10.4ch">лучшее из доказательств</p>
+<p>нашей</p>
+<p data-ind style="--ind:12.3ch">чистоты и силы.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_102">
+<h3 class="p-title">Подлиза</h3>
+
+<p>Этот сорт народа —</p>
+<p data-ind style="--ind:36.1ch">тих</p>
+<p>и бесформен,</p>
+<p data-ind style="--ind:23.8ch">словно студень, —</p>
+<p>очень многие</p>
+<p data-ind style="--ind:24.7ch">из них</p>
+<p>в наши</p>
+<p data-ind style="--ind:13.3ch">дни</p>
+<p data-ind style="--ind:19.9ch">выходят в люди.</p>
+<div class="empty-line"></div>
+<p>Худ умом</p>
+<p data-ind style="--ind:17.1ch">и телом чахл</p>
+<p>Петр Иванович Болдашкин.</p>
+<p>В возмутительных прыщах</p>
+<p>зря</p>
+<p data-ind style="--ind:5.7ch">краснеет</p>
+<p data-ind style="--ind:21.8ch">на плечах</p>
+<p>не башка —</p>
+<p data-ind style="--ind:20.9ch">а набалдашник.</p>
+<p>Этот</p>
+<p data-ind style="--ind:8.5ch">фрукт</p>
+<p data-ind style="--ind:19.9ch">теперь согрет</p>
+<p>солнцем</p>
+<p data-ind style="--ind:15.2ch">нежного начальства.</p>
+<p>Где причина?</p>
+<p data-ind style="--ind:23.8ch">В чем секрет?</p>
+<p>Я</p>
+<p data-ind style="--ind:2.8ch">задумываюсь часто.</p>
+<p>Жизнь</p>
+<p data-ind style="--ind:12.3ch">его</p>
+<p data-ind style="--ind:18.1ch">идет на лад;</p>
+<p>на него</p>
+<p data-ind style="--ind:13.3ch">не брошу тень Я.</p>
+<p>Клад его —</p>
+<p data-ind style="--ind:19.9ch">его талант:</p>
+<p>нежный</p>
+<p data-ind style="--ind:15.2ch">способ</p>
+<p data-ind style="--ind:27.5ch">обхожденья.</p>
+<p>Лижет ногу,</p>
+<p data-ind style="--ind:20.9ch">лижет руку,</p>
+<p>лижет в пояс,</p>
+<p data-ind style="--ind:24.7ch">лижет ниже, —</p>
+<p>как кутенок</p>
+<p data-ind style="--ind:21.8ch">лижет</p>
+<p data-ind style="--ind:33.2ch">суку,</p>
+<p>как котенок</p>
+<p data-ind style="--ind:22.8ch">кошку лижет.</p>
+<p>А язык?!</p>
+<p data-ind style="--ind:15.2ch">На метров тридцать</p>
+<div class="empty-line"></div>
+<p>догонять</p>
+<p data-ind style="--ind:16.1ch">начальство</p>
+<p data-ind style="--ind:36.1ch">вылез —</p>
+<p>мыльный весь,</p>
+<p data-ind style="--ind:26.6ch">аж может</p>
+<p data-ind style="--ind:43.7ch">бриться,</p>
+<p>даже</p>
+<p data-ind style="--ind:8.5ch">кисточкой не мылясь.</p>
+<p>Все похвалит,</p>
+<p data-ind style="--ind:24.7ch">впавши</p>
+<p data-ind style="--ind:38.0ch">в раж,</p>
+<p>что</p>
+<p data-ind style="--ind:5.7ch">фантазия позволит —</p>
+<p>ваш катар,</p>
+<p data-ind style="--ind:19.0ch">и чин,</p>
+<p data-ind style="--ind:29.4ch">и стаж,</p>
+<p>вашу доблесть</p>
+<p data-ind style="--ind:25.6ch">и мозоли.</p>
+<p>И ему</p>
+<p data-ind style="--ind:10.4ch">пошли</p>
+<p data-ind style="--ind:22.8ch">чины,</p>
+<p>на него</p>
+<p data-ind style="--ind:13.3ch">в быту</p>
+<p data-ind style="--ind:24.7ch">равненье.</p>
+<p>Где-то</p>
+<p data-ind style="--ind:11.4ch">будто</p>
+<p data-ind style="--ind:21.8ch">вручены</p>
+<p>чуть ли не —</p>
+<p data-ind style="--ind:23.8ch">бразды правленья.</p>
+<p>Раз</p>
+<p data-ind style="--ind:6.6ch">уже</p>
+<p data-ind style="--ind:13.3ch">в руках вожжа,</p>
+<p>всех</p>
+<p data-ind style="--ind:7.6ch">сведя</p>
+<p data-ind style="--ind:18.1ch">к подлизным взглядам,</p>
+<p>расслюнявит:</p>
+<p data-ind style="--ind:24.7ch">«Уважать,</p>
+<p>уважать</p>
+<p data-ind style="--ind:14.2ch">начальство</p>
+<p data-ind style="--ind:35.1ch">надо…»</p>
+<p>Мы</p>
+<p data-ind style="--ind:6.6ch">глядим,</p>
+<p data-ind style="--ind:19.9ch">уныло ахая,</p>
+<p>как растет</p>
+<p data-ind style="--ind:19.0ch">от ихней братии</p>
+<p>архи-разиерархия</p>
+<p>в издевательстве</p>
+<p data-ind style="--ind:30.4ch">над демократией.</p>
+<p>Вея шваброй</p>
+<p data-ind style="--ind:23.8ch">верхом,</p>
+<p data-ind style="--ind:37.0ch">низом,</p>
+<p>сместь бы</p>
+<p data-ind style="--ind:18.1ch">всех,</p>
+<p data-ind style="--ind:26.6ch">кто поддались,</p>
+<p>всех,</p>
+<p data-ind style="--ind:8.5ch">радеющих подлизам,</p>
+<p>всех</p>
+<p data-ind style="--ind:7.6ch">радетельских</p>
+<p data-ind style="--ind:32.3ch">подлиз.</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+<section class="poem" id="sec_103">
+<h3 class="p-title">Сплетник</h3>
+
+<p>Петр Иванович Сорокин</p>
+<p>в страсти —</p>
+<p data-ind style="--ind:21.8ch">холоден, как лед.</p>
+<p>Все</p>
+<p data-ind style="--ind:6.6ch">ему</p>
+<p data-ind style="--ind:13.3ch">чужды пороки:</p>
+<p>и не курит</p>
+<p data-ind style="--ind:19.0ch">и не пьет.</p>
+<p>Лишь одна</p>
+<p data-ind style="--ind:19.9ch">любовь</p>
+<p data-ind style="--ind:33.2ch">рекой</p>
+<p>залила́</p>
+<p data-ind style="--ind:12.3ch">и в бездну клонит —</p>
+<p>любит</p>
+<p data-ind style="--ind:11.4ch">этакой серьгой</p>
+<p>повисеть на телефоне.</p>
+<p>Фарширован</p>
+<p data-ind style="--ind:23.8ch">сплетен</p>
+<p data-ind style="--ind:38.0ch">кормом,</p>
+<p>он</p>
+<p data-ind style="--ind:4.8ch">вприпрыжку,</p>
+<p data-ind style="--ind:28.5ch">как коза,</p>
+<p>к первым</p>
+<p data-ind style="--ind:17.1ch">вспомненным</p>
+<p data-ind style="--ind:42.8ch">знакомым</p>
+<p>мчится</p>
+<p data-ind style="--ind:13.3ch">новость рассказать.</p>
+<p>Задыхаясь</p>
+<p data-ind style="--ind:18.1ch">и сипя,</p>
+<p>добредя</p>
+<p data-ind style="--ind:14.2ch">до вашей</p>
+<p data-ind style="--ind:31.3ch">дали,</p>
+<p>он</p>
+<p data-ind style="--ind:4.8ch">прибавит от себя</p>
+<p>пуд</p>
+<p data-ind style="--ind:6.6ch">пикантнейших деталей.</p>
+<p>«Ну… —</p>
+<p data-ind style="--ind:14.2ch">начнет,</p>
+<p data-ind style="--ind:27.5ch">пожавши руки, —</p>
+<p>обхохочете живот,</p>
+<p>Александр</p>
+<p data-ind style="--ind:19.0ch">Петрович</p>
+<p data-ind style="--ind:37.0ch">Брюкин —</p>
+<p>с секретаршею живет.</p>
+<p>А Иван Иваныч Тестов —</p>
+<p>первый</p>
+<p data-ind style="--ind:14.2ch">в тресте</p>
+<p data-ind style="--ind:28.5ch">инженер —</p>
+<p>из годичного отъезда</p>
+<p>возвращается к жене.</p>
+<p>А у той,</p>
+<p data-ind style="--ind:14.2ch">простите,</p>
+<p data-ind style="--ind:31.3ch">скоро —</p>
+<p>прибавленье!</p>
+<p data-ind style="--ind:23.8ch">Быть возне!</p>
+<p>Кстати,</p>
+<p data-ind style="--ind:13.3ch">вот что —</p>
+<p data-ind style="--ind:31.3ch">целый город</p>
+<p>говорит,</p>
+<p data-ind style="--ind:15.2ch">что раз</p>
+<p data-ind style="--ind:28.5ch">во сне…»</p>
+<p>Скрыл</p>
+<p data-ind style="--ind:12.3ch">губу</p>
+<p data-ind style="--ind:19.9ch">ладоней ком,</p>
+<p>стал</p>
+<p data-ind style="--ind:7.6ch">от страха остролицым.</p>
+<p>«Новость:</p>
+<p data-ind style="--ind:18.1ch">предъявил…</p>
+<p data-ind style="--ind:40.9ch">губком…</p>
+<p>ультиматум</p>
+<p data-ind style="--ind:20.9ch">австралийцам».</p>
+<p>Прослюнявив новость</p>
+<p data-ind style="--ind:40.9ch">вкупе</p>
+<p>с новостишкой</p>
+<p data-ind style="--ind:27.5ch">странной</p>
+<p data-ind style="--ind:44.6ch">с этой,</p>
+<p>быстро</p>
+<p data-ind style="--ind:13.3ch">всем</p>
+<p data-ind style="--ind:21.8ch">доложит —</p>
+<p data-ind style="--ind:41.8ch">в супе</p>
+<p>что</p>
+<p data-ind style="--ind:5.7ch">варилось у соседа,</p>
+<p>кто</p>
+<p data-ind style="--ind:6.6ch">и что</p>
+<p data-ind style="--ind:16.1ch">отправил в рот,</p>
+<p>нет ли,</p>
+<p data-ind style="--ind:12.3ch">есть ли</p>
+<p data-ind style="--ind:25.6ch">хахаль новый,</p>
+<p>и из чьих</p>
+<p data-ind style="--ind:16.1ch">таких</p>
+<p data-ind style="--ind:26.6ch">щедрот</p>
+<p>новый</p>
+<p data-ind style="--ind:11.4ch">сак</p>
+<p data-ind style="--ind:18.1ch">у Ивановой.</p>
+<p>Когда</p>
+<p data-ind style="--ind:11.4ch">у такого</p>
+<p data-ind style="--ind:26.6ch">спросим мы</p>
+<p>желание</p>
+<p data-ind style="--ind:16.1ch">самое важное —</p>
+<p>он скажет:</p>
+<p data-ind style="--ind:19.0ch">«Желаю,</p>
+<p data-ind style="--ind:35.1ch">чтоб был</p>
+<p data-ind style="--ind:51.3ch">мир</p>
+<p>огромной</p>
+<p data-ind style="--ind:18.1ch">замочной скважиной.</p>
+<p>Чтоб, в скважину</p>
+<p data-ind style="--ind:31.3ch">в эту</p>
+<p data-ind style="--ind:38.9ch">влезши на треть,</p>
+<p>слюну</p>
+<p data-ind style="--ind:11.4ch">подбирая еле,</p>
+<p>смотреть</p>
+<p data-ind style="--ind:17.1ch">без конца,</p>
+<p data-ind style="--ind:36.1ch">без края смотреть —</p>
+<p>в чужие</p>
+<p data-ind style="--ind:13.3ch">дела и постели».</p>
+<blockquote class="cite"><p class="text-author"><em>1928</em></p>
+</blockquote>
+
+</section>
+  </article>
+  <nav class="pager"><a href="st-03.html" class="prev"><span class="dir">&#8592; Назад</span>Стихотворения, ч. 3</a><a href="index.html" style="max-width:none"><span class="dir">&#9776;</span>Оглавление</a><a href="st-05.html" class="next"><span class="dir">Вперёд &#8594;</span>Стихотворения, ч. 5</a></nav>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="index.html">Оглавление</a>
+    <a href="st-01.html">Первая страница</a>
+    <a href="hronika.html">Хроника</a>
+    <a href="notes.html">Примечания</a>
+    <span class="credit">Владимир Маяковский · «Во весь голос»</span>
+  </div>
+</footer>
+<button id="bm-add" type="button">&#9873; Закладка</button>
+<div id="toast" class="toast"></div>
+<script>
+(function(){
+  var THEME_KEY='mv_theme', BM_KEY='mv_bm', LAST_KEY='mv_last', RESUME_KEY='mv_resume';
+  /* --- тема --- */
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme',t);
+    localStorage.setItem(THEME_KEY,t);
+    var btns=document.querySelectorAll('.theme-btn');
+    for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',btns[i].getAttribute('data-t')===t);
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(THEME_KEY)}catch(e){}
+  applyTheme(saved||'paper');
+  var tb=document.querySelectorAll('.theme-btn');
+  for(var i=0;i<tb.length;i++){
+    (function(b){b.addEventListener('click',function(){applyTheme(b.getAttribute('data-t'))})})(tb[i]);
+  }
+  /* --- лента прогресса --- */
+  var ribbon=document.getElementById('ribbon');
+  function updRibbon(){
+    if(!ribbon)return;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    ribbon.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',updRibbon,{passive:true});updRibbon();
+  /* --- утилиты --- */
+  function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t)return;
+    t.textContent=msg;t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show')},2200);
+  }
+  var isReader=document.body.classList.contains('reader');
+  /* --- запомнить позицию --- */
+  if(isReader){
+    var t0=0;
+    window.addEventListener('scroll',function(){
+      var now=Date.now();
+      if(now-t0<800)return;t0=now;
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      lsSet(LAST_KEY,{file:location.pathname.split('/').pop(),pct:h>0?window.scrollY/h:0,title:document.title.replace(' · Читать онлайн','')});
+    },{passive:true});
+    /* продолжение по закладке/позиции */
+    var res=lsGet(RESUME_KEY);
+    if(res){
+      try{localStorage.removeItem(RESUME_KEY)}catch(e){}
+      setTimeout(function(){
+        if(res.pct!=null){
+          var h=document.documentElement.scrollHeight-window.innerHeight;
+          window.scrollTo(0,h*res.pct);
+        }
+        if(res.anchor){
+          var el=document.getElementById(res.anchor);
+          if(el)el.scrollIntoView();
+        }
+      },120);
+    }
+    /* --- закладка --- */
+    var bm=document.getElementById('bm-add');
+    if(bm){
+      bm.addEventListener('click',function(){
+        var h=document.documentElement.scrollHeight-window.innerHeight;
+        var pct=h>0?window.scrollY/h:0;
+        var anchor=null,label=null,secs=document.querySelectorAll('section.poem[id]');
+        for(var i=0;i<secs.length;i++){
+          if(secs[i].getBoundingClientRect().top<=90){
+            anchor=secs[i].id;
+            var hh=secs[i].querySelector('h3,h4');
+            label=hh?hh.textContent.replace(/\s+/g,' ').trim():null;
+          }else break;
+        }
+        var list=lsGet(BM_KEY)||[];
+        list.unshift({file:location.pathname.split('/').pop(),anchor:anchor,label:label,pct:pct,dt:new Date().toLocaleDateString('ru-RU')});
+        if(list.length>30)list.length=30;
+        lsSet(BM_KEY,list);
+        toast('Закладка поставлена'+(label?': '+label:''));
+      });
+    }
+  }
+  /* --- список закладок на титуле --- */
+  var bmBox=document.getElementById('bm-list-box');
+  if(bmBox){
+    var list=lsGet(BM_KEY)||[];
+    if(!list.length){
+      bmBox.innerHTML='<p class="empty-note">Закладок пока нет. Читаете — нажмите красную кнопку «Закладка» в правом нижнем углу страницы текста.</p>';
+    }else{
+      var html='<ul class="bm-list">';
+      for(var i=0;i<list.length;i++){
+        var b=list[i];
+        html+='<li><a href="#" data-bmi="'+i+'">'+(b.label||b.file)+'<span class="bm-pct"> · '+b.dt+' · '+Math.round((b.pct||0)*100)+'%</span></a>'+
+              '<button class="bm-del" data-del="'+i+'" title="Удалить закладку">×</button></li>';
+      }
+      html+='</ul>';
+      bmBox.innerHTML=html;
+      var links=bmBox.querySelectorAll('a[data-bmi]');
+      for(var i=0;i<links.length;i++){
+        (function(a,idx){
+          a.addEventListener('click',function(e){
+            e.preventDefault();
+            var b=(lsGet(BM_KEY)||[])[idx];
+            if(!b)return;
+            lsSet(RESUME_KEY,{anchor:b.anchor,pct:b.pct});
+            location.href=b.file+(b.anchor?'#'+b.anchor:'');
+          });
+        })(links[i],parseInt(links[i].getAttribute('data-bmi'),10));
+      }
+      var dels=bmBox.querySelectorAll('.bm-del');
+      for(var i=0;i<dels.length;i++){
+        (function(btn,idx){
+          btn.addEventListener('click',function(){
+            var l=lsGet(BM_KEY)||[];l.splice(idx,1);lsSet(BM_KEY,l);
+            location.reload();
+          });
+        })(dels[i],parseInt(dels[i].getAttribute('data-del'),10));
+      }
+    }
+  }
+  /* --- продолжить чтение на титуле --- */
+  var cont=document.getElementById('continue-box');
+  if(cont){
+    var last=lsGet(LAST_KEY);
+    if(last&&last.file&&last.file!=='index.html'){
+      cont.innerHTML='<a class="btn primary" href="#" id="cont-link">Продолжить чтение: '+last.title+' →</a>';
+      document.getElementById('cont-link').addEventListener('click',function(e){
+        e.preventDefault();
+        lsSet(RESUME_KEY,{pct:last.pct});
+        location.href=last.file;
+      });
+    }else{
+      cont.innerHTML='<a class="btn primary" href="st-01.html">Начать чтение →</a>';
+    }
+  }
+  /* --- фильтр оглавления --- */
+  var tabs=document.querySelectorAll('.tab[data-filter]');
+  if(tabs.length){
+    for(var i=0;i<tabs.length;i++){
+      (function(t){
+        t.addEventListener('click',function(){
+          for(var j=0;j<tabs.length;j++)tabs[j].classList.remove('on');
+          t.classList.add('on');
+          var f=t.getAttribute('data-filter');
+          var cards=document.querySelectorAll('.toc-card');
+          for(var k=0;k<cards.length;k++){
+            var g=cards[k].getAttribute('data-g');
+            cards[k].classList.toggle('hidden',f!=='all'&&g!==f);
+          }
+        });
+      })(tabs[i]);
+    }
+  }
+  /* --- поиск по хронике --- */
+  var inp=document.getElementById('chron-search');
+  if(inp){
+    var cnt=document.getElementById('chron-count');
+    var items=document.querySelectorAll('.chron-item');
+    function norm(s){return s.toLowerCase().replace(/ё/g,'е')}
+    inp.addEventListener('input',function(){
+      var q=norm(inp.value.trim());var vis=0;
+      for(var i=0;i<items.length;i++){
+        var hay=norm(items[i].textContent);
+        var ok=!q||hay.indexOf(q)>=0;
+        items[i].classList.toggle('hidden',!ok);
+        if(ok)vis++;
+      }
+      if(cnt)cnt.textContent='Найдено: '+vis;
+    });
+  }
+})();
+</script>
+</body>
+</html>

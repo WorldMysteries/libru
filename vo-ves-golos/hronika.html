@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хроника и поиск — Во весь голос · Маяковский</title>
+<meta name="description" content="Хронологический указатель стихотворений и поэм Маяковского с поиском.">
+<style>
+:root{
+  --red:#c8232c; --ink:#17130f; --bg:#f1ebdf; --panel:#fbf7ee; --line:#d8cfbd;
+  --muted:#7a6f5d; --accent:#17130f;
+}
+html[data-theme="sepia"]{
+  --red:#9d2a1f; --ink:#332614; --bg:#efe1c2; --panel:#f6ebd3; --line:#d9c8a4;
+  --muted:#8a7452; --accent:#332614;
+}
+html[data-theme="night"]{
+  --red:#e04248; --ink:#e6dcc6; --bg:#14110d; --panel:#1e1913; --line:#3a3226;
+  --muted:#9d917c; --accent:#e6dcc6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.6;
+  transition:background .3s,color .3s;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+a{color:var(--red)}
+/* ---------- шапка ---------- */
+#ribbon{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:99;transition:width .1s}
+.site-head{position:sticky;top:0;z-index:50;background:var(--accent);color:var(--bg)}
+html[data-theme="night"] .site-head{background:#0c0a07;color:#e6dcc6}
+.site-head .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{
+  font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;
+  font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:#fff;
+  text-decoration:none;background:var(--red);padding:6px 12px;
+}
+.site-head nav{display:flex;gap:16px;flex-wrap:wrap}
+.site-head nav a{color:inherit;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;letter-spacing:.03em;opacity:.85}
+.site-head nav a:hover{opacity:1;text-decoration:underline}
+.themes{margin-left:auto;display:flex;gap:6px}
+.theme-btn{
+  font-family:Arial,sans-serif;font-size:12px;letter-spacing:.04em;cursor:pointer;
+  border:1px solid currentColor;background:transparent;color:inherit;opacity:.6;padding:4px 10px;
+}
+.theme-btn.on{opacity:1;background:var(--red);color:#fff;border-color:var(--red)}
+/* ---------- титуульная часть ---------- */
+.hero{padding:46px 0 30px;border-bottom:6px solid var(--accent)}
+.hero .wrap{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+.cover{box-shadow:8px 8px 0 var(--red);max-width:100%;height:auto}
+.hero-kicker{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:13px;color:var(--red);margin:0 0 10px}
+h1.book-title{
+  font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;margin:0 0 14px;
+}
+.author{font-size:20px;margin:0 0 6px}
+.byline{color:var(--muted);font-size:15px;margin:0 0 18px}
+.ed-note{font-size:15px;color:var(--muted);border-left:4px solid var(--red);padding-left:14px;margin:0 0 22px}
+.stats{display:flex;gap:0;border:2px solid var(--accent);margin:0 0 24px;flex-wrap:wrap}
+.stats div{padding:10px 18px;border-right:2px solid var(--accent);font-family:Arial,sans-serif;font-size:14px}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:'Arial Black',Arial,sans-serif;font-size:24px;color:var(--red)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;
+  font-size:15px;font-weight:bold;letter-spacing:.04em;border:2px solid var(--accent);
+}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--accent);color:var(--bg)}
+.epigraph{margin:34px 0 0;max-width:640px}
+.epigraph p{margin:0;font-style:italic;font-size:18px}
+.epigraph .from{color:var(--muted);font-size:14px;font-style:normal;margin-top:6px}
+.src-note{font-size:13px;color:var(--muted);margin-top:14px}
+/* ---------- продолжить чтение / закладки ---------- */
+.panel{background:var(--panel);border:2px solid var(--line);padding:20px 22px;margin:26px 0}
+.panel h2{margin:0 0 12px;font-family:Arial,sans-serif;text-transform:uppercase;font-size:15px;letter-spacing:.1em}
+.bm-list{list-style:none;margin:0;padding:0}
+.bm-list li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.bm-list li:last-child{border-bottom:0}
+.bm-list a{text-decoration:none}
+.bm-list a:hover{text-decoration:underline}
+.bm-pct{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);white-space:nowrap}
+.bm-del{margin-left:auto;background:none;border:none;color:var(--red);font-size:16px;cursor:pointer;padding:0 4px}
+.empty-note{color:var(--muted);font-size:14px;margin:0}
+/* ---------- оглавление ---------- */
+.toc-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:40px 0 18px}
+.toc-head h2{margin:0;font-family:'Arial Black',Arial,sans-serif;text-transform:uppercase;font-size:clamp(1.4rem,3.5vw,2rem)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  font-family:Arial,sans-serif;font-size:13px;padding:7px 14px;cursor:pointer;
+  border:2px solid var(--accent);background:transparent;color:var(--ink);
+}
+.tab.on{background:var(--accent);color:var(--bg)}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:10px}
+.toc-card{
+  display:block;background:var(--panel);border:2px solid var(--line);padding:14px 16px;
+  text-decoration:none;color:var(--ink);position:relative;transition:transform .12s;
+}
+.toc-card:hover{transform:translate(-2px,-2px);border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.toc-card .tc-kind{font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+.toc-card h3{margin:4px 0 6px;font-size:17px;line-height:1.3}
+.toc-card .tc-first{font-size:13.5px;color:var(--muted);font-style:italic;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.toc-card .tc-meta{font-family:Arial,sans-serif;font-size:12px;color:var(--muted)}
+.toc-card.hidden{display:none}
+/* ---------- страницы чтения ---------- */
+.reader-page{padding:34px 0 60px}
+.reader-head{border-bottom:4px solid var(--accent);padding-bottom:14px;margin-bottom:10px}
+.crumb{font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin:0 0 8px}
+.reader-head h1{font-family:'Arial Black',Arial,sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2.2rem);margin:0}
+.reader-head .rng{color:var(--muted);font-size:14px;margin:8px 0 0}
+details.local-toc{margin:18px 0 8px;background:var(--panel);border:2px solid var(--line);padding:12px 18px}
+details.local-toc summary{cursor:pointer;font-family:Arial,sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+details.local-toc nav{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:12px;font-size:14px}
+details.local-toc nav a{text-decoration:none;color:var(--ink)}
+details.local-toc nav a:hover{color:var(--red)}
+/* стихи */
+.poem{max-width:620px;margin:44px 0}
+.poem h3{font-family:'Arial Black',Arial,sans-serif;font-size:clamp(1.3rem,3.4vw,1.8rem);text-transform:uppercase;margin:0 0 4px;line-height:1.15}
+.poem h4{font-family:Arial,sans-serif;font-size:1.05rem;margin:26px 0 4px;color:var(--red)}
+.poem .subtitle{font-style:italic;color:var(--muted);margin:2px 0 14px;font-size:15px}
+.poem .epigraph{margin:6px 0 18px;font-size:15px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.poem .epigraph p{margin:0}
+.poem p{margin:0;line-height:1.5}
+.poem p[data-ind]{text-indent:var(--ind,0)}
+@media (max-width:640px){
+  .poem p[data-ind]{text-indent:min(var(--ind,0),11ch)}
+}
+.poem .empty-line{height:1.1em}
+.poem blockquote.cite{margin:16px 0 0;text-align:right}
+.poem .text-author{color:var(--red);font-family:Arial,sans-serif;font-size:14px;letter-spacing:.06em}
+.note-ref{text-decoration:none;font-size:.8em}
+.note-ref sup{color:var(--red)}
+/* навигация внизу */
+.pager{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:50px;border-top:4px solid var(--accent);padding-top:18px;flex-wrap:wrap}
+.pager a{
+  font-family:Arial,sans-serif;font-size:14px;text-decoration:none;color:var(--ink);
+  border:2px solid var(--accent);padding:10px 16px;max-width:44%;
+}
+.pager a:hover{background:var(--accent);color:var(--bg)}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a .dir{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+/* кнопка закладки */
+#bm-add{
+  position:fixed;right:22px;bottom:22px;z-index:60;cursor:pointer;
+  font-family:Arial,sans-serif;font-size:14px;font-weight:bold;
+  background:var(--red);color:#fff;border:none;padding:12px 18px;box-shadow:5px 5px 0 rgba(0,0,0,.25);
+}
+#bm-add:hover{filter:brightness(1.15)}
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:70;
+  background:var(--accent);color:var(--bg);font-family:Arial,sans-serif;font-size:14px;
+  padding:10px 20px;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.toast.show{opacity:1}
+/* ---------- хроника ---------- */
+.chron-tools{margin:20px 0;display:flex;gap:12px;flex-wrap:wrap}
+.chron-tools input{
+  flex:1;min-width:220px;padding:11px 14px;font-size:15px;font-family:Georgia,serif;
+  border:2px solid var(--accent);background:var(--panel);color:var(--ink);
+}
+.chron-tools input:focus{outline:2px solid var(--red)}
+.chron-count{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);align-self:center}
+.chron-group h2{
+  font-family:'Arial Black',Arial,sans-serif;text-transform:uppercase;
+  font-size:clamp(1.3rem,3vw,1.8rem);border-bottom:4px solid var(--red);padding-bottom:8px;margin:34px 0 16px;
+}
+.chron-list{list-style:none;margin:0;padding:0;columns:1}
+.chron-item{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.chron-item .ci-title{font-weight:bold;font-size:16px;text-decoration:none;color:var(--ink)}
+.chron-item .ci-title:hover{color:var(--red)}
+.chron-item .ci-year{font-family:Arial,sans-serif;font-size:12px;color:#fff;background:var(--red);padding:1px 7px;margin-left:8px;vertical-align:2px}
+.chron-item .ci-first{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:3px}
+.chron-item.hidden{display:none}
+/* ---------- примечания ---------- */
+.note-block{background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--red);padding:14px 20px;margin:14px 0;max-width:640px}
+.note-block h3{margin:0 0 6px;font-family:Arial,sans-serif;font-size:14px;color:var(--red)}
+.note-block p{margin:0}
+/* ---------- подвал ---------- */
+.site-foot{background:var(--accent);color:var(--bg);margin-top:50px}
+.site-foot .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:22px 20px;font-family:Arial,sans-serif;font-size:13px}
+.site-foot a{color:inherit;opacity:.8}
+.site-foot a:hover{opacity:1}
+.site-foot .credit{margin-left:auto;opacity:.6}
+/* ---------- адаптив ---------- */
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .cover{width:200px}
+  .themes{margin-left:0;width:100%}
+  .pager a{max-width:100%}
+  .poem{margin:34px 0}
+}
+</style>
+</head>
+<body class="">
+<div id="ribbon"></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Во весь голос</a>
+    <nav>
+      <a href="index.html">Титул и оглавление</a>
+      <a href="st-01.html">Читать с начала</a>
+      <a href="hronika.html">Хроника и поиск</a>
+      <a href="notes.html">Примечания</a>
+    </nav>
+    <div class="themes" role="group" aria-label="Тема оформления">
+      <button class="theme-btn" data-t="paper">Бумага</button>
+      <button class="theme-btn" data-t="sepia">Сепия</button>
+      <button class="theme-btn" data-t="night">Ночь</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="wrap reader-page">
+<div class="reader-head"><p class="crumb">Справка</p><h1>Хроника и поиск</h1><p class="rng">Все стихотворения и поэмы сборника: название, год, первая строка</p></div>
+<div class="chron-tools"><input id="chron-search" type="search" placeholder="Поиск по названию, первой строке или году…" aria-label="Поиск"><span class="chron-count" id="chron-count"></span></div>
+<div class="chron-group"><h2>Стихотворения</h2><div class="chron-list">
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_3">Ночь</a><span class="ci-year">1912</span><div class="ci-first">Багровый и белый отброшен и скомкан,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_4">Утро</a><span class="ci-year">1912</span><div class="ci-first">Угрюмый дождь скосил глаза.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_5">Порт</a><span class="ci-year">1912</span><div class="ci-first">Просты́ни вод под брюхом были.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_6">Из улицы в улицу</a><span class="ci-year">1913</span><div class="ci-first">У-</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_7">А вы могли бы?</a><span class="ci-year">1913</span><div class="ci-first">Я сразу смазал карту будня,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_8">Вывескам</a><span class="ci-year">1913</span><div class="ci-first">Читайте железные книги!</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_10">Я</a><span class="ci-year">1913</span><div class="ci-first">По мостовой</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_14">От усталости</a><span class="ci-year">1913</span><div class="ci-first">Земля!</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_15">Любовь</a><span class="ci-year">1913</span><div class="ci-first">Девушка пугливо куталась в болото,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_16">Адище города</a><span class="ci-year">1913</span><div class="ci-first">Адище города окна разбили</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_17">Нате!</a><span class="ci-year">1913</span><div class="ci-first">Через час отсюда в чистый переулок</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_18">Послушайте!</a><span class="ci-year">1914</span><div class="ci-first">Послушайте!</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_19">А все-таки</a><span class="ci-year">1914</span><div class="ci-first">Улица провалилась, как нос сифилитика.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_20">Скрипка и немножко нервно</a><span class="ci-year">1914</span><div class="ci-first">Скрипка издергалась, упрашивая,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_21">Я и Наполеон</a><span class="ci-year">1915</span><div class="ci-first">Я живу на Большой Пресне,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_22">Вам!</a><span class="ci-year">1915</span><div class="ci-first">Вам, проживающим за оргией оргию,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_23">Эй!</a><span class="ci-year">1916</span><div class="ci-first">Мокрая, будто ее облизали,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_24">Ко всему</a><span class="ci-year">1916</span><div class="ci-first">Нет.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_25">Лиличка!</a><span class="ci-year">—</span><div class="ci-first">Дым табачный воздух выел.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_26">Надоело</a><span class="ci-year">1916</span><div class="ci-first">Не высидел дома.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_27">Дешевая распродажа</a><span class="ci-year">1916</span><div class="ci-first">Женщину ль опутываю в трогательный роман,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_28">Себе, любимому,</a><span class="ci-year">1916</span><div class="ci-first">Четыре.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_29">России</a><span class="ci-year">1916</span><div class="ci-first">Вот иду я,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_30">Революция Поэтохроника</a><span class="ci-year">—</span><div class="ci-first">26 февраля. Пьяные, смешанные с полицией,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_31">«Ешь ананасы, рябчиков жуй…»</a><span class="ci-year">1917</span><div class="ci-first">Ешь ананасы, рябчиков жуй,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_32">Наш марш</a><span class="ci-year">1917</span><div class="ci-first">Бейте в площади бунтов топот!</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_33">Ода революции</a><span class="ci-year">1918</span><div class="ci-first">Тебе,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-01.html#sec_34">Приказ по армии искусства</a><span class="ci-year">1918</span><div class="ci-first">Канителят стариков бригады</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_35">Радоваться рано</a><span class="ci-year">1918</span><div class="ci-first">Будущее ищем.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_36">Поэт рабочий</a><span class="ci-year">1918</span><div class="ci-first">Орут поэту:</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_37">Той стороне</a><span class="ci-year">1918</span><div class="ci-first">Мы</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_38">Левый марш</a><span class="ci-year">1918</span><div class="ci-first">Разворачивайтесь в марше!</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_39">С товарищеским приветом, Маяковский</a><span class="ci-year">1919</span><div class="ci-first">Дралось</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_40">Мы идем</a><span class="ci-year">1919</span><div class="ci-first">Кто вы?</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_41">Необычайное приключение, бывшее с Владимиром Маяковским летом на даче</a><span class="ci-year">1920</span><div class="ci-first">(Пушкино, Акулова гора, дача Румянцева, 27 верст по Ярославской жел. дор.)</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_42">Отношение к барышне</a><span class="ci-year">1920</span><div class="ci-first">Этот вечер решал —</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_43">«Портсигар в траву…»</a><span class="ci-year">1920</span><div class="ci-first">Портсигар в траву</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_44">Последняя страничка гражданской войны</a><span class="ci-year">1920</span><div class="ci-first">Слава тебе, краснозвездный герой!</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_45">О дряни</a><span class="ci-year">1920</span><div class="ci-first">Слава. Слава, Слава героям!!!</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_46">Стихотворение о Мясницкой, о бабе и о всероссийском масштабе</a><span class="ci-year">1921</span><div class="ci-first">Сапоги почистить – 1 000 000.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_47">Приказ № 2 армии искусств</a><span class="ci-year">1921</span><div class="ci-first">Это вам —</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_48">Прозаседавшиеся</a><span class="ci-year">1922</span><div class="ci-first">Чуть ночь превратится в рассвет,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_49">Моя речь на Генуэзской конференции</a><span class="ci-year">1922</span><div class="ci-first">Не мне российская делегация вверена.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_50">Германия</a><span class="ci-year">—</span><div class="ci-first">Германия —</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_51">Париж</a><span class="ci-year">1923</span><div class="ci-first">Обшаркан мильоном ног.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_52">Мы не верим!</a><span class="ci-year">1923</span><div class="ci-first">Тенью истемня весенний день,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_53">Весенний вопрос</a><span class="ci-year">1923</span><div class="ci-first">Страшное у меня горе.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_54">Универсальный ответ</a><span class="ci-year">1923</span><div class="ci-first">Мне</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_55">Киев</a><span class="ci-year">1924</span><div class="ci-first">Лапы елок,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_56">Ух, и весело!</a><span class="ci-year">1924</span><div class="ci-first">О скуке</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_57">Комсомольская</a><span class="ci-year">—</span><div class="ci-first">Смерть —</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_58">Юбилейное</a><span class="ci-year">1924</span><div class="ci-first">Александр Сергеевич,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_59">Севастополь – Ялта</a><span class="ci-year">1924</span><div class="ci-first">В авто</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_60">Владикавказ – Тифлис</a><span class="ci-year">1924</span><div class="ci-first">Только</div></div>
+<div class="chron-item"><a class="ci-title" href="st-02.html#sec_61">Тамара и демон</a><span class="ci-year">1924</span><div class="ci-first">От этого Терека</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_62">Посмеемся!</a><span class="ci-year">1924</span><div class="ci-first">СССР!</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_63">Выволакивайте будущее!</a><span class="ci-year">1925</span><div class="ci-first">Будущее</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_64">Любовь</a><span class="ci-year">1926</span><div class="ci-first">Мир</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_65">Послание пролетарским поэтам</a><span class="ci-year">1926</span><div class="ci-first">Товарищи,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_66">Фабрика бюрократов</a><span class="ci-year">1926</span><div class="ci-first">Его прислали</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_67">Товарищу Нетте – пароходу и человеку</a><span class="ci-year">—</span><div class="ci-first">Я недаром вздрогнул.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_68">Хулиган</a><span class="ci-year">1926</span><div class="ci-first">Республика наша в опасности.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_69">Хулиган</a><span class="ci-year">1926</span><div class="ci-first">Ливень докладов.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_70">Разговор на одесском рейде десантных судов: «Советский Дагестан» и «Красная Абхазия»</a><span class="ci-year">1926</span><div class="ci-first">Перья-облака́,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_71">Не юбилейте!</a><span class="ci-year">1926</span><div class="ci-first">Мне б хотелось</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_72">Бумажные ужасы</a><span class="ci-year">1927</span><div class="ci-first">Если б</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_73">Нашему юношеству</a><span class="ci-year">1927</span><div class="ci-first">На сотни эстрад бросает меня,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_74">«За что боролись?»</a><span class="ci-year">1927</span><div class="ci-first">Слух идет</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_75">Лучший стих</a><span class="ci-year">1927</span><div class="ci-first">Аудитория</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_76">Весна</a><span class="ci-year">1927</span><div class="ci-first">В газетах</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_77">Господин «народный артист»</a><span class="ci-year">1927</span><div class="ci-first">Парижские «Последние новости» пишут: «Шаляпин пожертвовал священнику Георгию Спасскому на русских безработных в Париже 5000 франков. 1000 от</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_78">Hу, что ж!</a><span class="ci-year">1927</span><div class="ci-first">Раскрыл я</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_79">Общее руководство для начинающих подхалим</a><span class="ci-year">1927</span><div class="ci-first">В любом учреждении</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_80">Крым</a><span class="ci-year">1927</span><div class="ci-first">Хожу,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-03.html#sec_81">Товарищ Иванов</a><span class="ci-year">1927</span><div class="ci-first">Товарищ Иванов —</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_82">Чудеса!</a><span class="ci-year">1927</span><div class="ci-first">Как днище бочки,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_83">Письмо к любимой Молчанова, брошенной им,</a><span class="ci-year">1927</span><div class="ci-first">Слышал —</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_84">«Массам непонятно»</a><span class="ci-year">1927</span><div class="ci-first">Между писателем</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_85">Размышления о Молчанове Иване и о поэзии</a><span class="ci-year">1927</span><div class="ci-first">Я взял газету</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_86">Солдаты Дзержинского</a><span class="ci-year">1927</span><div class="ci-first">Вал. М.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_87">Екатеринбург – Свердловск</a><span class="ci-year">1928</span><div class="ci-first">Из снегового,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_88">Две культуры</a><span class="ci-year">1928</span><div class="ci-first">Пошел я в гости</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_89">Служака</a><span class="ci-year">1928</span><div class="ci-first">Появились</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_90">Критика самокритики</a><span class="ci-year">1928</span><div class="ci-first">Модою —</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_91">«Общее» и «мое»</a><span class="ci-year">1928</span><div class="ci-first">Чуть-чуть еще, и он почти б был положительнейший тип.</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_92">Казань</a><span class="ci-year">1928</span><div class="ci-first">Стара,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_93">Трус</a><span class="ci-year">1928</span><div class="ci-first">В меру</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_94">Помпадур</a><span class="ci-year">1928</span><div class="ci-first">Член ЦИКа тов. Рухула Алы Оглы Ахундов ударил по лицу пассажира в вагоне-ресторане поезда Москва – Харьков за то, что пассажир отказался зак</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_95">Стих не про дрянь, а про дрянцо Дрянцо хлещите рифм концом</a><span class="ci-year">1928</span><div class="ci-first">Всем известно,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_96">Крым</a><span class="ci-year">—</span><div class="ci-first">И глупо звать его</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_97">Евпатория</a><span class="ci-year">—</span><div class="ci-first">Чуть вздыхает волна,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_98">Земля наша обильна</a><span class="ci-year">1928</span><div class="ci-first">Я езжу</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_99">Халтурщик</a><span class="ci-year">1928</span><div class="ci-first">«Пролетарий</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_100">Секрет молодости</a><span class="ci-year">1928</span><div class="ci-first">Нет,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_101">Столп</a><span class="ci-year">1928</span><div class="ci-first">Товарищ Попов</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_102">Подлиза</a><span class="ci-year">1928</span><div class="ci-first">Этот сорт народа —</div></div>
+<div class="chron-item"><a class="ci-title" href="st-04.html#sec_103">Сплетник</a><span class="ci-year">1928</span><div class="ci-first">Петр Иванович Сорокин</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_104">Ханжа</a><span class="ci-year">1928</span><div class="ci-first">Петр Иванович Васюткин</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_105">Стихи о разнице вкусов</a><span class="ci-year">1928</span><div class="ci-first">Лошадь</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_106">Ответ на будущие сплетни</a><span class="ci-year">1928</span><div class="ci-first">Москва</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_107">Мразь</a><span class="ci-year">1928</span><div class="ci-first">Подступает</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_108">Перекопский энтузиазм</a><span class="ci-year">1929</span><div class="ci-first">Часто</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_109">Они и мы</a><span class="ci-year">1929</span><div class="ci-first">В даль глазами лезу я…</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_110">Красавицы</a><span class="ci-year">1929</span><div class="ci-first">В смокинг вштопорен,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_111">Стихи о советском паспорте</a><span class="ci-year">1929</span><div class="ci-first">Я волком бы</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_112">Особое мнение</a><span class="ci-year">1929</span><div class="ci-first">Огромные вопросищи,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_113">Даешь материальную базу!</a><span class="ci-year">1929</span><div class="ci-first">Пусть ропщут поэты,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_114">Последний крик</a><span class="ci-year">1929</span><div class="ci-first">О, сколько</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_115">Любители затруднений</a><span class="ci-year">1929</span><div class="ci-first">Он любит шептаться,</div></div>
+<div class="chron-item"><a class="ci-title" href="st-05.html#sec_116">Марш ударных бригад</a><span class="ci-year">1930</span><div class="ci-first">Вперед</div></div>
+<div class="chron-item"><a class="ci-title" href="st-06.html#sec_118">Из цикла «Стихи об Америке»</a><span class="ci-year">1925</span><div class="ci-first">Испанский камень</div></div>
+</div></div><div class="chron-group"><h2>Поэмы</h2><div class="chron-list">
+<div class="chron-item"><a class="ci-title" href="po-01.html#sec_132">Облако в штанах</a><span class="ci-year">1914</span><div class="ci-first">Вашу мысль,</div></div>
+<div class="chron-item"><a class="ci-title" href="po-02.html#sec_138">Флейта-позвоночник</a><span class="ci-year">1915</span><div class="ci-first">За всех вас,</div></div>
+<div class="chron-item"><a class="ci-title" href="po-03a.html#sec_143">Владимир Ильич Ленин</a><span class="ci-year">—</span><div class="ci-first">Российской коммунистической партии посвящаю</div></div>
+<div class="chron-item"><a class="ci-title" href="po-04.html#sec_144">Про это</a><span class="ci-year">—</span><div class="ci-first">Про что – про это?</div></div>
+<div class="chron-item"><a class="ci-title" href="po-05.html#sec_184">Во весь голос</a><span class="ci-year">—</span><div class="ci-first">Уважаемые</div></div>
+</div></div></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="index.html">Оглавление</a>
+    <a href="st-01.html">Первая страница</a>
+    <a href="hronika.html">Хроника</a>
+    <a href="notes.html">Примечания</a>
+    <span class="credit">Владимир Маяковский · «Во весь голос»</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var THEME_KEY='mv_theme', BM_KEY='mv_bm', LAST_KEY='mv_last', RESUME_KEY='mv_resume';
+  /* --- тема --- */
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme',t);
+    localStorage.setItem(THEME_KEY,t);
+    var btns=document.querySelectorAll('.theme-btn');
+    for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',btns[i].getAttribute('data-t')===t);
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(THEME_KEY)}catch(e){}
+  applyTheme(saved||'paper');
+  var tb=document.querySelectorAll('.theme-btn');
+  for(var i=0;i<tb.length;i++){
+    (function(b){b.addEventListener('click',function(){applyTheme(b.getAttribute('data-t'))})})(tb[i]);
+  }
+  /* --- лента прогресса --- */
+  var ribbon=document.getElementById('ribbon');
+  function updRibbon(){
+    if(!ribbon)return;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    ribbon.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',updRibbon,{passive:true});updRibbon();
+  /* --- утилиты --- */
+  function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t)return;
+    t.textContent=msg;t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show')},2200);
+  }
+  var isReader=document.body.classList.contains('reader');
+  /* --- запомнить позицию --- */
+  if(isReader){
+    var t0=0;
+    window.addEventListener('scroll',function(){
+      var now=Date.now();
+      if(now-t0<800)return;t0=now;
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      lsSet(LAST_KEY,{file:location.pathname.split('/').pop(),pct:h>0?window.scrollY/h:0,title:document.title.replace(' · Читать онлайн','')});
+    },{passive:true});
+    /* продолжение по закладке/позиции */
+    var res=lsGet(RESUME_KEY);
+    if(res){
+      try{localStorage.removeItem(RESUME_KEY)}catch(e){}
+      setTimeout(function(){
+        if(res.pct!=null){
+          var h=document.documentElement.scrollHeight-window.innerHeight;
+          window.scrollTo(0,h*res.pct);
+        }
+        if(res.anchor){
+          var el=document.getElementById(res.anchor);
+          if(el)el.scrollIntoView();
+        }
+      },120);
+    }
+    /* --- закладка --- */
+    var bm=document.getElementById('bm-add');
+    if(bm){
+      bm.addEventListener('click',function(){
+        var h=document.documentElement.scrollHeight-window.innerHeight;
+        var pct=h>0?window.scrollY/h:0;
+        var anchor=null,label=null,secs=document.querySelectorAll('section.poem[id]');
+        for(var i=0;i<secs.length;i++){
+          if(secs[i].getBoundingClientRect().top<=90){
+            anchor=secs[i].id;
+            var hh=secs[i].querySelector('h3,h4');
+            label=hh?hh.textContent.replace(/\s+/g,' ').trim():null;
+          }else break;
+        }
+        var list=lsGet(BM_KEY)||[];
+        list.unshift({file:location.pathname.split('/').pop(),anchor:anchor,label:label,pct:pct,dt:new Date().toLocaleDateString('ru-RU')});
+        if(list.length>30)list.length=30;
+        lsSet(BM_KEY,list);
+        toast('Закладка поставлена'+(label?': '+label:''));
+      });
+    }
+  }
+  /* --- список закладок на титуле --- */
+  var bmBox=document.getElementById('bm-list-box');
+  if(bmBox){
+    var list=lsGet(BM_KEY)||[];
+    if(!list.length){
+      bmBox.innerHTML='<p class="empty-note">Закладок пока нет. Читаете — нажмите красную кнопку «Закладка» в правом нижнем углу страницы текста.</p>';
+    }else{
+      var html='<ul class="bm-list">';
+      for(var i=0;i<list.length;i++){
+        var b=list[i];
+        html+='<li><a href="#" data-bmi="'+i+'">'+(b.label||b.file)+'<span class="bm-pct"> · '+b.dt+' · '+Math.round((b.pct||0)*100)+'%</span></a>'+
+              '<button class="bm-del" data-del="'+i+'" title="Удалить закладку">×</button></li>';
+      }
+      html+='</ul>';
+      bmBox.innerHTML=html;
+      var links=bmBox.querySelectorAll('a[data-bmi]');
+      for(var i=0;i<links.length;i++){
+        (function(a,idx){
+          a.addEventListener('click',function(e){
+            e.preventDefault();
+            var b=(lsGet(BM_KEY)||[])[idx];
+            if(!b)return;
+            lsSet(RESUME_KEY,{anchor:b.anchor,pct:b.pct});
+            location.href=b.file+(b.anchor?'#'+b.anchor:'');
+          });
+        })(links[i],parseInt(links[i].getAttribute('data-bmi'),10));
+      }
+      var dels=bmBox.querySelectorAll('.bm-del');
+      for(var i=0;i<dels.length;i++){
+        (function(btn,idx){
+          btn.addEventListener('click',function(){
+            var l=lsGet(BM_KEY)||[];l.splice(idx,1);lsSet(BM_KEY,l);
+            location.reload();
+          });
+        })(dels[i],parseInt(dels[i].getAttribute('data-del'),10));
+      }
+    }
+  }
+  /* --- продолжить чтение на титуле --- */
+  var cont=document.getElementById('continue-box');
+  if(cont){
+    var last=lsGet(LAST_KEY);
+    if(last&&last.file&&last.file!=='index.html'){
+      cont.innerHTML='<a class="btn primary" href="#" id="cont-link">Продолжить чтение: '+last.title+' →</a>';
+      document.getElementById('cont-link').addEventListener('click',function(e){
+        e.preventDefault();
+        lsSet(RESUME_KEY,{pct:last.pct});
+        location.href=last.file;
+      });
+    }else{
+      cont.innerHTML='<a class="btn primary" href="st-01.html">Начать чтение →</a>';
+    }
+  }
+  /* --- фильтр оглавления --- */
+  var tabs=document.querySelectorAll('.tab[data-filter]');
+  if(tabs.length){
+    for(var i=0;i<tabs.length;i++){
+      (function(t){
+        t.addEventListener('click',function(){
+          for(var j=0;j<tabs.length;j++)tabs[j].classList.remove('on');
+          t.classList.add('on');
+          var f=t.getAttribute('data-filter');
+          var cards=document.querySelectorAll('.toc-card');
+          for(var k=0;k<cards.length;k++){
+            var g=cards[k].getAttribute('data-g');
+            cards[k].classList.toggle('hidden',f!=='all'&&g!==f);
+          }
+        });
+      })(tabs[i]);
+    }
+  }
+  /* --- поиск по хронике --- */
+  var inp=document.getElementById('chron-search');
+  if(inp){
+    var cnt=document.getElementById('chron-count');
+    var items=document.querySelectorAll('.chron-item');
+    function norm(s){return s.toLowerCase().replace(/ё/g,'е')}
+    inp.addEventListener('input',function(){
+      var q=norm(inp.value.trim());var vis=0;
+      for(var i=0;i<items.length;i++){
+        var hay=norm(items[i].textContent);
+        var ok=!q||hay.indexOf(q)>=0;
+        items[i].classList.toggle('hidden',!ok);
+        if(ok)vis++;
+      }
+      if(cnt)cnt.textContent='Найдено: '+vis;
+    });
+  }
+})();
+</script>
+</body>
+</html>
