@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Закладки и заметки — На дне</title>
+<meta name="description" content="Максим Горький. «На дне» — пьеса (картины в четырёх актах), 1902. Полный текст онлайн.">
+<script>try{var t=JSON.parse(localStorage.getItem('nadne:theme')||'"paper"');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<div class="progress"></div>
+<header class="top"><div class="bar">
+<a class="brand" href="index.html">На дне<small>Максим Горький</small></a>
+<nav class="main"><a href="index.html">Содержание</a><a href="personazhi.html">Персонажи</a><a href="zakladki.html" class="on">Закладки и заметки</a></nav>
+<div class="tools-bar"><button id="fMinus" title="Мельче">A−</button><button id="fPlus" title="Крупнее">A+</button><button id="themeBtn">◐ Бумага</button></div>
+</div></header>
+<main class="wrap"><section class="block"><p class="eyebrow">Ваши отметки</p><h2 class="sec">Закладки и заметки</h2>
+<p style="color:var(--muted);max-width:640px">Всё хранится в браузере на этом устройстве. Чтобы отметить место в тексте, наведите курсор на реплику (на телефоне — нажмите на неё) и выберите 🔖 или ✎.</p>
+<div class="btns" style="margin:14px 0 26px"><button class="btn ghost" id="exportBtn">Скачать всё в .txt</button></div>
+<h2 class="sec" style="font-size:1.2rem">Закладки</h2><div class="list" id="bmList"></div>
+<h2 class="sec" style="font-size:1.2rem;margin-top:34px">Заметки</h2><div class="list" id="ntList"></div></section></main>
+<footer><div class="wrap">Максим Горький. «На дне». Картины в четырёх актах, 1902. Закладки и заметки хранятся только в вашем браузере.</div></footer>
+<script src="assets/app.js"></script><script src="assets/bookmarks.js"></script>
+</body></html>
