@@ -1,0 +1,4 @@
+const V='dar-v1';const FILES=["./", "index.html", "assets/style.css", "assets/app.js", "assets/chapters.js", "assets/icon.svg", "manifest.webmanifest", "razdel-01.html", "razdel-02.html", "razdel-03.html", "razdel-04.html", "razdel-05.html", "razdel-06.html", "razdel-07.html"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&new URL(e.request.url).origin===location.origin){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))))});
