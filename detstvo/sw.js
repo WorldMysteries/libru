@@ -1,0 +1,4 @@
+const V='detstvo-v1';const FILES=["./", "index.html", "assets/style.css", "assets/app.js", "assets/chapters.js", "assets/icon.svg", "manifest.webmanifest", "glava-01.html", "glava-02.html", "glava-03.html", "glava-04.html", "glava-05.html", "glava-06.html", "glava-07.html", "glava-08.html", "glava-09.html", "glava-10.html", "glava-11.html", "glava-12.html", "glava-13.html"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&new URL(e.request.url).origin===location.origin){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))))});
