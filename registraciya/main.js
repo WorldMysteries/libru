@@ -442,11 +442,11 @@ function updateStatusAndPagination() {
     const prev = idx > 0 ? book.chapters[idx - 1] : null;
     const next = idx < book.chapters.length - 1 ? book.chapters[idx + 1] : null;
 
-    els.prevChapterBtn.disabled = !prev;
+    //els.prevChapterBtn.disabled = !prev;
     els.prevChapterLabel.textContent = prev ? prev.title : 'Начало книги';
     els.prevChapterBtn.dataset.targetSlug = prev ? prev.slug : '';
 
-    els.nextChapterBtn.disabled = !next;
+    //els.nextChapterBtn.disabled = !next;
     els.nextChapterLabel.textContent = next ? next.title : 'Конец книги';
     els.nextChapterBtn.dataset.targetSlug = next ? next.slug : '';
   } else {
