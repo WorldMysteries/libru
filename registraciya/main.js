@@ -109,18 +109,52 @@ function decodeBuffer(buffer) {
   }
 }
 
+function cleanLine(line) {
+  // невидимые символы мешают распознать заголовок
+  return line.replace(/[\u00AD\u200B-\u200F\u2060\uFEFF]/g, '').trim();
+}
+
+// «1», «1.», «— 1 —», «Глава 1», «I» → { num }, «Эпилог» → { epilogue }
+function parseHeading(line) {
+  if (line.length > 30) return null;
+  const core = line
+    .replace(/^[\s*#=_~•·\-–—\[(]+|[\s*#=_~•·\-–—\]).:]+$/g, '')
+    .replace(/^глава\s*№?\s*/i, '');
+
+  if (/^эпилог$/i.test(core)) return { epilogue: true };
+  if (/^\d{1,3}$/.test(core)) return { num: Number(core) };
+
+  const roman = core.replace(/Х/g, 'X').replace(/І/g, 'I');
+  if (/^[IVX]+$/.test(roman)) {
+    const val = { I: 1, V: 5, X: 10 };
+    const num = [...roman].reduce(
+      (sum, c, i) => sum + (val[c] < val[roman[i + 1]] ? -val[c] : val[c]),
+      0
+    );
+    return { num };
+  }
+  return null;
+}
+
+function createChapter(slug, shortIndex, title, eyebrow) {
+  return { slug, shortIndex, title, eyebrow, blocks: [], words: 0, preview: '' };
+}
+
 function parseBookText(rawText) {
-  const lines = rawText.split(/\r?\n/);
+  // \r без \n и разделители строк Unicode тоже считаются переносом
+  const lines = rawText.split(/\r\n|[\r\n\f\u2028\u2029]/).map(cleanLine).filter(Boolean);
 
   let title = 'Регистрация';
   let author = 'Дмитрий Глуховский';
   const epigraphLines = [];
   const chapters = [];
 
-  let firstChapterIdx = lines.findIndex((line) => /^\d+$/.test(line.trim()));
-  if (firstChapterIdx === -1) firstChapterIdx = 0;
+  const firstChapterIdx = lines.findIndex((line) => parseHeading(line)?.num === 1);
+  const hasNumbers = firstChapterIdx !== -1;
 
-  const preamble = lines.slice(0, firstChapterIdx).map((l) => l.trim()).filter(Boolean);
+  // Если номера глав не найдены, текст не выбрасываем, а показываем одним разделом
+  const bodyStart = hasNumbers ? firstChapterIdx : Math.min(2, lines.length);
+  const preamble = lines.slice(0, bodyStart);
   if (preamble[0]) title = preamble[0];
   if (preamble[1]) author = preamble[1];
 
@@ -131,10 +165,10 @@ function parseBookText(rawText) {
   }
 
   let currentChapter = null;
+  let nextNum = 1;
 
-  for (let i = firstChapterIdx; i < lines.length; i++) {
-    const trimmed = lines[i].trim();
-    if (!trimmed) continue;
+  for (let i = bodyStart; i < lines.length; i++) {
+    const trimmed = lines[i];
 
     if (
       trimmed === 'glukhovsky.com' ||
@@ -144,44 +178,34 @@ function parseBookText(rawText) {
       continue;
     }
 
-    if (/^\d+$/.test(trimmed)) {
-      const num = parseInt(trimmed, 10);
-      currentChapter = {
-        slug: `chapter-${num}`,
-        shortIndex: String(num).padStart(2, '0'),
-        title: `Глава ${num}`,
-        eyebrow: `Глава ${String(num).padStart(2, '0')}`,
-        blocks: [],
-        words: 0,
-        preview: '',
-      };
+    const heading = parseHeading(trimmed);
+
+    // номер принимаем только по порядку, чтобы случайное число в тексте не стало главой
+    if (heading && heading.num === nextNum) {
+      const num = nextNum++;
+      const pad = String(num).padStart(2, '0');
+      currentChapter = createChapter(`chapter-${num}`, pad, `Глава ${num}`, `Глава ${pad}`);
       chapters.push(currentChapter);
       continue;
     }
 
-    if (trimmed === 'Эпилог') {
-      currentChapter = {
-        slug: 'epilogue',
-        shortIndex: 'ЭП',
-        title: 'Эпилог',
-        eyebrow: 'Завершение',
-        blocks: [],
-        words: 0,
-        preview: '',
-      };
+    if (heading && heading.epilogue) {
+      currentChapter = createChapter('epilogue', 'ЭП', 'Эпилог', 'Завершение');
       chapters.push(currentChapter);
       continue;
     }
 
-    if (!currentChapter) continue;
+    if (!currentChapter) {
+      currentChapter = createChapter('chapter-1', '01', 'Основной текст', 'Начало');
+      chapters.push(currentChapter);
+    }
 
-    if (trimmed === '* * *') {
+    if (/^\*\s*\*\s*\*$/.test(trimmed)) {
       currentChapter.blocks.push({ type: 'break' });
       continue;
     }
 
-    const wordsInLine = trimmed.split(/\s+/).filter(Boolean).length;
-    currentChapter.words += wordsInLine;
+    currentChapter.words += trimmed.split(/\s+/).length;
     if (!currentChapter.preview) {
       currentChapter.preview = trimmed;
     }
@@ -244,7 +268,9 @@ function renderDossier() {
   const { book } = state;
   els.bookTitle.textContent = book.title;
   els.bookAuthor.textContent = book.author;
-  els.metaChapters.textContent = `${book.chapters.length - 1} глав и эпилог`;
+  const numbered = book.chapters.filter((c) => c.slug !== 'epilogue').length;
+  const hasEpilogue = numbered < book.chapters.length;
+  els.metaChapters.textContent = `Глав: ${numbered}${hasEpilogue ? ' и эпилог' : ''}`;
   els.metaWords.textContent = `${formatNumber(book.totalWords)} слов`;
   els.metaReadTime.textContent = formatReadMinutes(book.totalWords);
 
@@ -434,7 +460,7 @@ function updateStatusAndPagination() {
   const ch = book.chapters[idx] || book.chapters[0];
 
   els.currentCrumb.textContent =
-    viewMode === 'all' ? `Весь текст · ${ch.title}` : `${ch.title} из ${book.chapters.length}`;
+    viewMode === 'all' ? `Весь текст · ${ch.title}` : `${ch.title} · ${idx + 1} / ${book.chapters.length}`;
   els.chapterStats.textContent = `${formatNumber(ch.words)} слов · ${formatReadMinutes(ch.words)}`;
 
   if (viewMode === 'chapter') {
